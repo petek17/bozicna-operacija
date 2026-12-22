@@ -35,8 +35,8 @@
   <div class="eyebrow">Identifikacija raziskovalca</div><h2 class="title" style="font-size:clamp(2.2rem,6vw,4rem)">Kdo si?</h2>
   <p class="subtitle">Vsak raziskovalec naj izbere svojo oznako.</p>
   <div class="player-grid">
-    <button class="player" data-player="Matic"><span class="avatar">🧭</span><strong>MATIC</strong><small>Varuh skrivnih namigov</small></button>
-    <button class="player" data-player="Domen"><span class="avatar">🦌</span><strong>DOMEN</strong><small>Raziskovalec čarobnih znamenj</small></button>
+    <button class="player" data-player="Matic"><span class="avatar">🧭</span><strong>MATIC</strong><small>Varuh skrivnega vrstnega reda</small></button>
+    <button class="player" data-player="Domen"><span class="avatar">🦌</span><strong>DOMEN</strong><small>Mojster razvrščanja jelenov</small></button>
   </div>
   <div class="hint">Na vsakem iPadu izberita svoje ime.</div>
 </section>
@@ -68,7 +68,7 @@
   </div>
 </section>
 <section class="wrap hidden" id="matic">
-  <div class="panel"><div class="eyebrow">Raziskovalec 01 · Matic</div><div class="mission-icon">🗝️</div><h2 class="mission-title">Varuh skrivnih namigov</h2>
+  <div class="panel"><div class="eyebrow">Raziskovalec 01 · Matic</div><div class="mission-icon">🗝️</div><h2 class="mission-title">Varuh skrivnega vrstnega reda</h2>
     <p class="mission-copy">Tvoja naloga bo razvozlati skrivnosti Severnega tečaja. Pozorno beri namige, poveži informacije in sodeluj z Domnom. Sam ne moreš rešiti misije.</p>
     <div class="crystals"><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span></div>
     <div class="snowline"></div><p class="mission-copy">Božiček te pričakuje. Ko bosta oba pripravljena, se bo odprla prva preizkušnja.</p>
@@ -93,38 +93,29 @@
       <ol style="line-height:1.9;color:#e4edf0">
         <li>Rdeči jelen je pred modrim.</li>
         <li>Modri jelen stoji takoj pred rumenim.</li>
-        <li>Zeleni jelen ni prvi.</li>
+        <li>Zeleni jelen je na četrtem mestu.</li>
+        <li>Rumeni jelen ni na prvem mestu.</li>
       </ol>
-      <p class="tiny">Iz teh treh pravil še ne moreš potrditi celotnega vrstnega reda. Prisluhni Domnovim znamenjem.</p>
-    </div>
-    <div id="domenClue" class="hidden" style="margin:18px auto;max-width:620px">
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
-        <div style="background:#ffffff0b;border:1px solid #b9dbe455;border-radius:18px;padding:18px">
-          <div style="font-size:3.5rem">🟢</div><div style="font-size:2rem">⭐ ➜ 4</div>
-        </div>
-        <div style="background:#ffffff0b;border:1px solid #b9dbe455;border-radius:18px;padding:18px">
-          <div style="font-size:3.5rem">🟡</div><div style="font-size:2rem">🚫 ➜ 1</div>
-        </div>
-      </div>
-      <p class="tiny" aria-hidden="true">🔊</p>
-      <button class="btn secondary" id="domenClueAudio" aria-label="Poslušaj Domnov namig">🔊</button>
+      <p class="tiny">Ti razvozlaš vrstni red. Domen naj jelene razporedi na svojem zaslonu.</p>
     </div>
     <div class="players" id="contributionStatus">
       <div class="player-status"><div class="face">🧭</div><strong>MATIC</strong><span class="waiting">Čaka ...</span></div>
       <div class="player-status"><div class="face">🦌</div><strong>DOMEN</strong><span class="waiting">Čaka ...</span></div>
     </div>
-    <div class="actions"><button class="btn" id="contributeBtn">MOJ DEL JE PRIPRAVLJEN</button></div>
+    <div class="actions"><button class="btn" id="contributeBtn">POTRDI RAZVRSTITEV</button></div>
     <p class="status" id="puzzleStatus" role="status"></p>
     <div id="answerArea" class="hidden" style="margin-top:22px">
-      <p class="mission-copy">Skupaj določita vrstni red jelenov. Domen jih lahko prestavi na svojem zaslonu.</p>
-      <input class="field" id="answerInput" maxlength="4" placeholder="R B Y G" aria-label="Vrstni red jelenov" autocapitalize="characters">
+      <p class="mission-copy">Domen je jelene razporedil v tem vrstnem redu:</p>
+      <div id="domenOrderDisplay" class="notice" style="font-size:1.15rem;font-weight:800">Čakam na Domnovo razvrstitev ...</div>
+      <p class="mission-copy">Preveri njegov vrstni red in vpiši barve z besedami.</p>
+      <input class="field" id="answerInput" maxlength="48" placeholder="RDEČA, MODRA, RUMENA, ZELENA" aria-label="Vrstni red barv jelenov" autocapitalize="words">
       <div class="actions"><button class="btn" id="submitAnswerBtn">PREVERI VRSTNI RED</button></div>
     </div>
     <div id="domenArrangeArea" class="hidden" style="margin-top:22px">
-      <p class="mission-copy" style="font-size:1.05rem;margin-bottom:12px">Povleci jelene levo ali desno in jih postavi v pravi vrstni red.</p>
+      <p class="mission-copy" style="font-size:1.05rem;margin-bottom:12px">Domen, postavi štiri jelene v pravi vrstni red. Povleci jih levo ali desno.</p>
       <div class="reindeer-track" id="reindeerTrack" aria-label="Jeleni, ki jih lahko premikaš levo in desno"></div>
       <p class="tiny" style="display:block!important">Pritisni na jelena in ga povleci na drugo mesto.</p>
-      <div class="actions"><button class="btn" id="submitDeerOrderBtn" aria-label="Preveri vrstni red jelenov">PREVERI VRSTNI RED</button></div>
+      <div class="actions"><button class="btn" id="submitDeerOrderBtn" aria-label="Potrdi razvrstitev jelenov">POTRDI RAZVRSTITEV</button></div>
     </div>
   </div>
 </section>
@@ -169,7 +160,22 @@ async function startPuzzleIfReady(){
 function deerSvg(color){
   const hats={R:'#d94b4b',B:'#438bd5',Y:'#f0c64c',G:'#4baf70'};
   const hat=hats[color];
-  return `<svg viewBox="0 0 150 170" role="img" aria-label="Rjavi jelen s kapico"><g stroke="#6e432d" stroke-width="5" stroke-linecap="round" fill="none"><path d="M59 39 Q45 22 37 10 M42 20 L28 17 M44 26 L34 34 M91 39 Q105 22 113 10 M108 20 L122 17 M106 26 L116 34"/><path d="M63 40 Q53 27 49 17 M87 40 Q97 27 101 17"/></g><path d="M53 51 Q48 35 58 26 L92 26 Q102 35 97 51 Z" fill="${hat}" stroke="#f8e7c2" stroke-width="3"/><path d="M54 48 Q75 42 96 48 L99 57 Q75 62 51 57 Z" fill="#fff1d2"/><circle cx="75" cy="25" r="7" fill="#fff1d2"/><path d="M46 69 Q42 55 54 48 Q75 40 96 48 Q108 55 104 69 L111 111 Q112 133 94 142 L56 142 Q38 133 39 111 Z" fill="#9a633e" stroke="#5d3929" stroke-width="4"/><path d="M50 78 Q34 82 31 101 L38 115 Q50 111 54 97 M100 78 Q116 82 119 101 L112 115 Q100 111 96 97" fill="#a96f48" stroke="#5d3929" stroke-width="4"/><ellipse cx="75" cy="103" rx="25" ry="29" fill="#c58b5e"/><ellipse cx="65" cy="91" rx="4" ry="5" fill="#211b18"/><ellipse cx="85" cy="91" rx="4" ry="5" fill="#211b18"/><ellipse cx="75" cy="108" rx="8" ry="6" fill="#34231e"/><path d="M69 119 Q75 124 81 119" fill="none" stroke="#633d2c" stroke-width="3" stroke-linecap="round"/><path d="M54 138 L51 157 M96 138 L99 157" stroke="#70452f" stroke-width="8" stroke-linecap="round"/><path d="M45 157 L58 157 M92 157 L105 157" stroke="#e9d8bd" stroke-width="5" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 190 150" role="img" aria-label="Rjavi severni jelen s kapico">
+    <defs><linearGradient id="fur-${color}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d5d"/><stop offset="1" stop-color="#87512f"/></linearGradient></defs>
+    <g stroke="#765035" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M128 43 Q132 24 126 12 M128 25 L116 17 M130 20 L140 8 M137 31 L149 23 M114 42 Q110 25 103 17 M109 29 L98 23 M112 23 L115 9"/>
+    </g>
+    <path d="M105 34 Q113 23 128 27 Q140 30 142 42 L137 48 L108 47 Z" fill="${hat}" stroke="#f8e7c2" stroke-width="2.5"/>
+    <path d="M107 43 Q123 39 140 44 L141 50 Q123 54 106 49 Z" fill="#fff0d0" stroke="#d8c6a5" stroke-width="1.5"/><circle cx="125" cy="27" r="5" fill="#fff0d0"/>
+    <path d="M42 60 Q53 47 82 48 L111 53 Q128 55 133 72 L128 94 Q121 109 96 111 L58 108 Q42 103 37 88 Z" fill="url(#fur-${color})" stroke="#68432d" stroke-width="3"/>
+    <path d="M43 66 Q30 61 24 70 L15 83 Q13 90 23 91 L42 84 Z" fill="#a96f48" stroke="#68432d" stroke-width="3"/>
+    <path d="M19 82 Q8 83 7 92 Q16 98 26 91" fill="#d5a477" stroke="#68432d" stroke-width="2.5"/>
+    <path d="M45 99 L43 128 Q43 136 50 136 L55 132 L56 105 M91 106 L93 130 Q94 138 101 136 L104 131 L102 105 M116 100 L124 126 Q127 134 134 130 L135 124 L127 94" fill="#98613d" stroke="#68432d" stroke-width="3"/>
+    <path d="M41 135 L55 135 M92 135 L105 135 M125 130 L137 130" stroke="#ead9bd" stroke-width="4" stroke-linecap="round"/>
+    <path d="M74 53 Q82 43 94 48 L105 57 L101 67 L82 67 Z" fill="#bd8050" stroke="#68432d" stroke-width="2.5"/>
+    <circle cx="31" cy="82" r="2.7" fill="#211b18"/><path d="M18 91 Q23 95 29 91" fill="none" stroke="#6b392a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M62 57 Q75 53 89 58" fill="none" stroke="#e2b78b" stroke-width="3" stroke-linecap="round"/>
+  </svg>`;
 }
 function renderDeerOrder(){
   const track=document.getElementById('reindeerTrack');
@@ -183,14 +189,14 @@ function renderDeerOrder(){
 }
 function finishDeerDrag(e){if(!activeDrag)return;const {from,to}=activeDrag;const card=e.currentTarget;card.classList.remove('dragging');if(from!==to){const [item]=deerOrder.splice(from,1);deerOrder.splice(to,0,item);renderDeerOrder();}activeDrag=null;}
 async function submitDeerOrder(){
-  if(!puzzleState?.matic_contributed||!puzzleState?.domen_contributed){speak('Najprej morata oba potrditi svoja namiga.');return;}
-  const {data,error}=await sb.rpc('solve_first_puzzle',{p_room_id:roomId,p_answer:deerOrder.join('')});
-  if(error){status('puzzleStatus','');speak('Poskusi znova.');return;}
-  if(data&&data.solved){show('crystalWon');speak('Ho, ho, ho! Prvi kristal je obnovljen. Odlično sodelovanje!');}
-  else {const b=document.getElementById('submitDeerOrderBtn');b.animate([{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:260});speak('Še ni pravi vrstni red. Poskusi še enkrat.');}
+  if(playerName!=='Domen')return;
+  const {error}=await sb.rpc('set_deer_order',{p_room_id:roomId,p_order:deerOrder.join('')});
+  if(error){status('puzzleStatus','Napaka pri shranjevanju razvrstitve: '+error.message);return;}
+  speak('Odlično, Domen! Jeleni so razvrščeni. Zdaj naj Matic preveri vrstni red.');
+  await loadPuzzle();
 }
 async function loadPuzzle(){
-  const {data,error}=await sb.from('game_progress').select('stage,matic_contributed,domen_contributed,solved').eq('room_id',roomId).maybeSingle();
+  const {data,error}=await sb.from('game_progress').select('stage,matic_contributed,domen_contributed,solved,deer_order').eq('room_id',roomId).maybeSingle();
   if(error){status('lobbyStatus','Napaka pri nalaganju uganke: '+error.message);return;}
   if(!data)return;
   puzzleState=data;
@@ -198,16 +204,18 @@ async function loadPuzzle(){
   if(data.solved || data.stage>=2){show('crystalWon');return;}
   show('puzzle');
   document.getElementById('maticClue').classList.toggle('hidden',playerName!=='Matic');
-  document.getElementById('domenClue').classList.toggle('hidden',playerName!=='Domen');
   document.getElementById('contributeBtn').disabled=(playerName==='Matic'?data.matic_contributed:data.domen_contributed);
-  document.getElementById('contributeBtn').textContent=playerName==='Domen'?(data.domen_contributed?'✓ NAMIGI POTRJENI':'POTRDI SVOJA NAMIGA'):((playerName==='Matic'?data.matic_contributed:data.domen_contributed)?'TVOJ DEL JE ZAPISAN':'MOJ DEL JE PRIPRAVLJEN');
+  document.getElementById('contributeBtn').textContent=playerName==='Domen'?(data.domen_contributed?'✓ RAZVRSTITEV POTRJENA':'POTRDI RAZVRSTITEV'):((playerName==='Matic'?data.matic_contributed:data.domen_contributed)?'✓ TVOJI NAMIGI SO POTRJENI':'POTRDI NAMIGE');
   const both=data.matic_contributed&&data.domen_contributed;
   document.getElementById('answerArea').classList.toggle('hidden',!both || playerName!=='Matic');
   document.getElementById('domenArrangeArea').classList.toggle('hidden',playerName!=='Domen');
-  document.getElementById('submitDeerOrderBtn').disabled=!both;
+  document.getElementById('submitDeerOrderBtn').disabled=!!data.domen_contributed;
+  const colorNames={R:'RDEČA',B:'MODRA',Y:'RUMENA',G:'ZELENA'};
+  document.getElementById('domenOrderDisplay').textContent=data.deer_order?data.deer_order.split('').map(c=>colorNames[c]||c).join(' · '):'Čakam na Domnovo razvrstitev ...';
+  document.getElementById('contributeBtn').classList.toggle('hidden',playerName==='Domen');
   if(playerName==='Domen')renderDeerOrder();
   document.getElementById('contributionStatus').innerHTML=['Matic','Domen'].map(n=>{const done=n==='Matic'?data.matic_contributed:data.domen_contributed;return `<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${done?'ready':'waiting'}">${done?'✓ NAMIG DODAN':'Še razmišlja ...'}</span></div>`;}).join('');
-  status('puzzleStatus',both?'Oba dela sta zbrana. Zdaj združita namige in vnesita vrstni red.':'Vsak naj pregleda svoj namig in potrdi, ko ga je prispeval.');
+  status('puzzleStatus',both?'Domen je potrdil razvrstitev. Matic, preveri vrstni red.':playerName==='Domen'?'Razporedi jelene in potrdi, ko končaš.':'Preberi namige in jih potrdi, ko si pripravljen.');
 }
 async function contributeClue(){
   const {error}=await sb.rpc('submit_puzzle_clue',{p_room_id:roomId});
@@ -215,8 +223,11 @@ async function contributeClue(){
   await loadPuzzle();
 }
 async function submitAnswer(){
-  const answer=document.getElementById('answerInput').value.toUpperCase().replace(/[^RBYG]/g,'');
-  if(answer.length!==4){status('puzzleStatus','Vnesi štiri začetnice barv.');return;}
+  const raw=document.getElementById('answerInput').value.toLocaleUpperCase('sl-SI').normalize('NFC');
+  const words=raw.replace(/[ČĆ]/g,'Č').split(/[^A-ZČŠŽ]+/).filter(Boolean);
+  const map={'RDEČA':'R','RDECI':'R','RDEČI':'R','MODRA':'B','MODRI':'B','RUMENA':'Y','RUMENI':'Y','ZELENA':'G','ZELENI':'G'};
+  const answer=words.map(w=>map[w]||'').join('');
+  if(answer.length!==4||words.length!==4||words.some(w=>!map[w])){status('puzzleStatus','Vpiši štiri barve: rdeča, modra, rumena, zelena.');return;}
   const {data,error}=await sb.rpc('solve_first_puzzle',{p_room_id:roomId,p_answer:answer});
   if(error){status('puzzleStatus','Napaka: '+error.message);return;}
   if(data && data.solved){show('crystalWon');speak('Ho, ho, ho! Prvi kristal je obnovljen. Odlično sodelovanje!');}
@@ -238,7 +249,6 @@ document.getElementById('readyBtn').addEventListener('click',toggleReady);
 document.getElementById('contributeBtn').addEventListener('click',contributeClue);
 document.getElementById('submitAnswerBtn').addEventListener('click',submitAnswer);
 document.getElementById('submitDeerOrderBtn').addEventListener('click',submitDeerOrder);
-document.getElementById('domenClueAudio').addEventListener('click',()=>speak('Domen, zeleni jelen mora biti na četrtem mestu. Rumeni jelen ne sme biti na prvem mestu. Poišči Matica in mu pokaži svoja znamenja.'));
 document.getElementById('leaveBtn').addEventListener('click',leaveRoom);
 document.getElementById('backChoose').addEventListener('click',()=>show('choose'));
 document.getElementById('backRoomChoice').addEventListener('click',()=>show('roomChoice'));
