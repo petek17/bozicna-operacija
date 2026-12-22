@@ -8,7 +8,7 @@
 <title>Božična operacija · Projekt Zadnja zvezda</title>
 <style>
 :root{color-scheme:dark;--navy:#071b2b;--panel:#102b3c;--gold:#f6d58a;--ice:#bfe9f3;--muted:#a9c1cb;--green:#9ed7b5;--red:#e99a9a}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#24516a 0,#102d42 36%,#071b2b 75%);color:#f7f5ed}body{min-height:100svh;overflow-x:hidden}button,input{font:inherit;touch-action:manipulation}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);position:relative;isolation:isolate}.scene:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 60%),radial-gradient(2px 2px at 80% 24%,#fff8 50%,transparent 60%),radial-gradient(1.5px 1.5px at 64% 72%,#fff8 50%,transparent 60%),radial-gradient(2px 2px at 30% 82%,#fff7 50%,transparent 60%)}.wrap{width:min(100%,980px);text-align:center}.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-size:.76rem;font-weight:750}.title{font-family:Georgia,serif;font-weight:600;line-height:1.04;font-size:clamp(2.5rem,7vw,5.4rem);margin:.55rem 0;color:#fff4d8;text-shadow:0 5px 35px #f4c86b33}.subtitle{color:#c6d9df;font-size:clamp(1rem,2vw,1.25rem);max-width:660px;margin:0 auto 1.5rem;line-height:1.55}.star{width:clamp(112px,20vw,190px);aspect-ratio:1;margin:0 auto 1.3rem;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 30px #f5d17c66)}.star:before{content:"✦";font-size:clamp(7rem,18vw,11rem);line-height:1;color:var(--gold);text-shadow:0 0 12px #fff3bd,0 0 55px #f6d58a99;animation:pulse 3s ease-in-out infinite}.orbit{position:absolute;inset:7%;border:1px solid #f6d58a66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}.orbit.two{inset:0;transform:rotateY(67deg) rotate(-25deg)}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.18)}}.panel{background:linear-gradient(145deg,#17394cdd,#0b2233ee);border:1px solid #b9dbe433;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 24px 80px #0005,inset 0 1px #fff1;backdrop-filter:blur(14px);max-width:760px;margin:0 auto}.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}.btn{min-height:58px;padding:15px 24px;border:1px solid #f6d58a99;border-radius:18px;background:linear-gradient(135deg,#f8df9f,#d9a94f);color:#1d2630;font-weight:850;font-size:1.02rem;box-shadow:0 8px 25px #0003;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#17394c;color:#f7f5ed;border-color:#a8d8e766}.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.player{border:1px solid #b9dbe455;border-radius:22px;padding:22px 14px;background:#ffffff09;cursor:pointer;min-height:190px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.avatar{font-size:clamp(3.5rem,8vw,5rem)}.player strong{font-size:1.35rem}.player small{color:#b9d1da;font-size:.9rem}.hidden{display:none!important}.mission-icon{font-size:clamp(5rem,14vw,8rem);margin:8px auto;text-shadow:0 0 35px #f6d58a66}.mission-title{font:600 clamp(2rem,5vw,3.4rem) Georgia,serif;color:#fff1ca;margin:.5rem 0 1rem}.mission-copy{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;color:#d4e4e9;max-width:640px;margin:auto}.crystals{display:flex;justify-content:center;gap:clamp(9px,2vw,18px);margin:24px 0}.crystal{width:clamp(35px,6vw,52px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #bfe9f355;border-radius:14px;background:#ffffff0b;color:#8daab5;font-size:1.35rem}.hint{font-size:.88rem;color:#a9c1cb;margin-top:18px}.footer{margin-top:24px;color:#91aeb9;font-size:.8rem}.sound{position:fixed;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid #bfe9f366;background:#102b3c;color:#fff;font-size:1.2rem;cursor:pointer}.field{width:min(100%,420px);min-height:58px;padding:14px 18px;border-radius:16px;border:1px solid #bfe9f366;background:#071b2b;color:#fff;text-align:center;font-size:1.2rem;letter-spacing:.12em;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6d58a22}.status{min-height:26px;color:var(--ice);margin:14px auto 0;line-height:1.45}.room-code{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;letter-spacing:.18em;color:var(--gold);margin:12px 0;text-shadow:0 0 28px #f6d58a55}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px auto;max-width:560px}.player-status{padding:18px 10px;border:1px solid #b9dbe455;border-radius:18px;background:#ffffff09}.player-status .face{font-size:2.5rem}.player-status strong{display:block;margin:7px}.ready{color:var(--green);font-weight:800}.waiting{color:#a9c1cb}.tiny{font-size:.82rem;color:#9eb8c2}.notice{color:#f3d9a1;font-size:.9rem;line-height:1.5;margin:16px auto;max-width:600px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#24516a 0,#102d42 36%,#071b2b 75%);color:#f7f5ed}body{min-height:100svh;overflow-x:hidden}button,input{font:inherit;touch-action:manipulation}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);position:relative;isolation:isolate}.scene:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 60%),radial-gradient(2px 2px at 80% 24%,#fff8 50%,transparent 60%),radial-gradient(1.5px 1.5px at 64% 72%,#fff8 50%,transparent 60%),radial-gradient(2px 2px at 30% 82%,#fff7 50%,transparent 60%)}.wrap{width:min(100%,980px);text-align:center}.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-size:.76rem;font-weight:750}.title{font-family:Georgia,serif;font-weight:600;line-height:1.04;font-size:clamp(2.5rem,7vw,5.4rem);margin:.55rem 0;color:#fff4d8;text-shadow:0 5px 35px #f4c86b33}.subtitle{color:#c6d9df;font-size:clamp(1rem,2vw,1.25rem);max-width:660px;margin:0 auto 1.5rem;line-height:1.55}.star{width:clamp(112px,20vw,190px);aspect-ratio:1;margin:0 auto 1.3rem;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 30px #f5d17c66)}.star:before{content:"✦";font-size:clamp(7rem,18vw,11rem);line-height:1;color:var(--gold);text-shadow:0 0 12px #fff3bd,0 0 55px #f6d58a99;animation:pulse 3s ease-in-out infinite}.orbit{position:absolute;inset:7%;border:1px solid #f6d58a66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}.orbit.two{inset:0;transform:rotateY(67deg) rotate(-25deg)}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.18)}}.panel{background:linear-gradient(145deg,#17394cdd,#0b2233ee);border:1px solid #b9dbe433;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 24px 80px #0005,inset 0 1px #fff1;backdrop-filter:blur(14px);max-width:760px;margin:0 auto}.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}.btn{min-height:58px;padding:15px 24px;border:1px solid #f6d58a99;border-radius:18px;background:linear-gradient(135deg,#f8df9f,#d9a94f);color:#1d2630;font-weight:850;font-size:1.02rem;box-shadow:0 8px 25px #0003;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#17394c;color:#f7f5ed;border-color:#a8d8e766}.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.player{border:1px solid #b9dbe455;border-radius:22px;padding:22px 14px;background:#ffffff09;cursor:pointer;min-height:190px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.avatar{font-size:clamp(3.5rem,8vw,5rem)}.player strong{font-size:1.35rem}.player small{color:#b9d1da;font-size:.9rem}.hidden{display:none!important}.mission-icon{font-size:clamp(5rem,14vw,8rem);margin:8px auto;text-shadow:0 0 35px #f6d58a66}.mission-title{font:600 clamp(2rem,5vw,3.4rem) Georgia,serif;color:#fff1ca;margin:.5rem 0 1rem}.mission-copy{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;color:#d4e4e9;max-width:640px;margin:auto}.crystals{display:flex;justify-content:center;gap:clamp(9px,2vw,18px);margin:24px 0}.crystal{width:clamp(35px,6vw,52px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #bfe9f355;border-radius:14px;background:#ffffff0b;color:#8daab5;font-size:1.35rem}.hint{font-size:.88rem;color:#a9c1cb;margin-top:18px}.footer{margin-top:24px;color:#91aeb9;font-size:.8rem}.sound{position:fixed;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid #bfe9f366;background:#102b3c;color:#fff;font-size:1.2rem;cursor:pointer}.field{width:min(100%,420px);min-height:58px;padding:14px 18px;border-radius:16px;border:1px solid #bfe9f366;background:#071b2b;color:#fff;text-align:center;font-size:1.2rem;letter-spacing:.12em;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6d58a22}.status{min-height:26px;color:var(--ice);margin:14px auto 0;line-height:1.45}.room-code{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;letter-spacing:.18em;color:var(--gold);margin:12px 0;text-shadow:0 0 28px #f6d58a55}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px auto;max-width:560px}.player-status{padding:18px 10px;border:1px solid #b9dbe455;border-radius:18px;background:#ffffff09}.player-status .face{font-size:2.5rem}.player-status strong{display:block;margin:7px}.ready{color:var(--green);font-weight:800}.waiting{color:#a9c1cb}.tiny{font-size:.82rem;color:#9eb8c2}.notice{color:#f3d9a1;font-size:.9rem;line-height:1.5;margin:16px auto;max-width:600px}.domen-mode #puzzle .eyebrow,.domen-mode #puzzle .mission-title,.domen-mode #puzzle>.panel>.mission-copy,.domen-mode #puzzle .crystals,.domen-mode #puzzle .tiny,.domen-mode #puzzle #contributionStatus,.domen-mode #puzzle #puzzleStatus{display:none!important}.domen-mode #puzzle #contributeBtn{font-size:1.5rem;min-width:190px}
 @media(max-width:560px){.player-grid{gap:10px}.player{min-height:155px;padding:14px 8px}.panel{border-radius:22px}.scene{padding:18px}.btn{width:100%}.actions{width:100%}.players{gap:8px}}
 @media(orientation:landscape) and (min-width:700px){.scene{padding:22px}.panel{max-width:900px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
@@ -73,6 +73,59 @@
     <div class="actions"><button class="btn" id="santaD" aria-label="Poslušaj Božička">🎅 🔊</button><button class="btn secondary" id="backD" aria-label="Nazaj">↩️</button></div>
   </div>
 </section>
+
+<section class="wrap hidden" id="puzzle">
+  <div class="panel">
+    <div class="eyebrow">Preizkušnja 01 · Štirje severni jeleni</div>
+    <div class="mission-icon">🦌</div>
+    <h2 class="mission-title">Skrivnost štirih jelenov</h2>
+    <p class="mission-copy">Vsak ima svoj del skrivnosti. Poglejta namige na svojih zaslonih in jih združita.</p>
+    <div class="crystals"><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span></div>
+    <div id="maticClue" class="hidden" style="text-align:left;background:#ffffff0b;border:1px solid #b9dbe455;border-radius:18px;padding:20px;margin:18px auto;max-width:620px">
+      <h3 style="color:var(--gold);margin-top:0">Matic · tvoji namigi</h3>
+      <ol style="line-height:1.9;color:#e4edf0">
+        <li>Rdeči jelen je pred modrim.</li>
+        <li>Modri jelen stoji takoj pred rumenim.</li>
+        <li>Zeleni jelen ni prvi.</li>
+      </ol>
+      <p class="tiny">Iz teh treh pravil še ne moreš potrditi celotnega vrstnega reda. Prisluhni Domnovim znamenjem.</p>
+    </div>
+    <div id="domenClue" class="hidden" style="margin:18px auto;max-width:620px">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px">
+        <div style="background:#ffffff0b;border:1px solid #b9dbe455;border-radius:18px;padding:18px">
+          <div style="font-size:3.5rem">🟢</div><div style="font-size:2rem">⭐ ➜ 4</div>
+        </div>
+        <div style="background:#ffffff0b;border:1px solid #b9dbe455;border-radius:18px;padding:18px">
+          <div style="font-size:3.5rem">🟡</div><div style="font-size:2rem">🚫 ➜ 1</div>
+        </div>
+      </div>
+      <p class="tiny" aria-hidden="true">🔊</p>
+      <button class="btn secondary" id="domenClueAudio" aria-label="Poslušaj Domnov namig">🔊</button>
+    </div>
+    <div class="players" id="contributionStatus">
+      <div class="player-status"><div class="face">🧭</div><strong>MATIC</strong><span class="waiting">Čaka ...</span></div>
+      <div class="player-status"><div class="face">🦌</div><strong>DOMEN</strong><span class="waiting">Čaka ...</span></div>
+    </div>
+    <div class="actions"><button class="btn" id="contributeBtn">MOJ DEL JE PRIPRAVLJEN</button></div>
+    <p class="status" id="puzzleStatus" role="status"></p>
+    <div id="answerArea" class="hidden" style="margin-top:22px">
+      <p class="mission-copy">Skupaj določita vrstni red jelenov. Matic naj vnese štiri barve po vrsti.</p>
+      <input class="field" id="answerInput" maxlength="4" placeholder="R B Y G" aria-label="Vrstni red jelenov" autocapitalize="characters">
+      <div class="actions"><button class="btn" id="submitAnswerBtn">PREVERI VRSTNI RED</button></div>
+      <p class="tiny">Vnesita začetnice barv: R = rdeči, B = modri, Y = rumeni, G = zeleni.</p>
+    </div>
+  </div>
+</section>
+<section class="wrap hidden" id="crystalWon">
+  <div class="panel">
+    <div class="eyebrow">Kristal obnovljen</div><div class="star" aria-hidden="true"><i class="orbit"></i><i class="orbit two"></i></div>
+    <h2 class="mission-title">Prvi kristal je vajin!</h2>
+    <p class="mission-copy">Odlično sodelovanje. Prvi del božične čarovnije se je vrnil na Severni tečaj.</p>
+    <div class="crystals"><span class="crystal" style="color:var(--gold)">✦</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span></div>
+    <p class="status" id="wonStatus">Čakata vaju še naslednje preizkušnje.</p>
+  </div>
+</section>
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -81,19 +134,61 @@
 const SUPABASE_URL = 'https://vjmqvxazhgwkktdddimu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KOm5kDVqP3dr1rTFAEdxsw_zPrw41zo';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const screens=['welcome','choose','roomChoice','joinRoom','lobby','matic','domen'];
-let playerName=null, roomId=null, roomCode=null, channel=null, isReady=false, soundOn=true;
+const screens=['welcome','choose','roomChoice','joinRoom','lobby','matic','domen','puzzle','crystalWon'];
+let playerName=null, roomId=null, roomCode=null, channel=null, progressChannel=null, isReady=false, soundOn=true, puzzleState=null;
 function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
 function speak(text){if(!soundOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='sl-SI';u.rate=.88;u.pitch=1.02;window.speechSynthesis.speak(u);}
 function status(id,msg){document.getElementById(id).textContent=msg||'';}
 async function ensureSession(){const {data:{session}}=await sb.auth.getSession();if(session)return;const {error}=await sb.auth.signInAnonymously();if(error)throw error;}
-function enterLobby(){document.getElementById('roomCodeDisplay').textContent=roomCode;show('lobby');subscribeRoom();refreshLobby();}
-async function refreshLobby(){if(!roomId)return;const {data,error}=await sb.from('game_players').select('player_name,is_ready').eq('room_id',roomId);if(error){status('lobbyStatus','Napaka pri osveževanju sobe: '+error.message);return;}const byName=Object.fromEntries((data||[]).map(x=>[x.player_name,x]));document.getElementById('playerStatuses').innerHTML=['Matic','Domen'].map(n=>{const p=byName[n];return `<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${p?(p.is_ready?'ready':'waiting'):'waiting'}">${p?(p.is_ready?'✓ PRIPRAVLJEN':'Povezan · še ni pripravljen'):'Čaka ...'}</span></div>`;}).join('');const both=!!byName.Matic&&!!byName.Domen;const bothReady=both&&byName.Matic.is_ready&&byName.Domen.is_ready;document.getElementById('readyBtn').disabled=!both;document.getElementById('readyBtn').textContent=isReady?'PREKLIČI PRIPRAVLJENOST':'SEM PRIPRAVLJEN';status('lobbyStatus',bothReady?'Oba sta pripravljena! Naslednja različica bo odklenila prvo uganko.':both?'Oba igralca sta povezana. Označita pripravljenost.':'Čakamo še drugega raziskovalca ...');document.getElementById('lobbyMessage').textContent=bothReady?'Božiček ve, da sta pripravljena. Kmalu se začne prava pustolovščina!':both?'Odlično! Zdaj naj oba pritisneta gumb za pripravljenost.':'Povej kodo drugemu raziskovalcu in počakaj, da se pridruži.';}
+function enterLobby(){document.getElementById('roomCodeDisplay').textContent=roomCode;show('lobby');subscribeRoom();subscribeProgress();refreshLobby();}
+async function refreshLobby(){if(!roomId)return;const {data,error}=await sb.from('game_players').select('player_name,is_ready').eq('room_id',roomId);if(error){status('lobbyStatus','Napaka pri osveževanju sobe: '+error.message);return;}const byName=Object.fromEntries((data||[]).map(x=>[x.player_name,x]));document.getElementById('playerStatuses').innerHTML=['Matic','Domen'].map(n=>{const p=byName[n];return `<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${p?(p.is_ready?'ready':'waiting'):'waiting'}">${p?(p.is_ready?'✓ PRIPRAVLJEN':'Povezan · še ni pripravljen'):'Čaka ...'}</span></div>`;}).join('');const both=!!byName.Matic&&!!byName.Domen;const bothReady=both&&byName.Matic.is_ready&&byName.Domen.is_ready;document.getElementById('readyBtn').disabled=!both;document.getElementById('readyBtn').textContent=isReady?'PREKLIČI PRIPRAVLJENOST':'SEM PRIPRAVLJEN';status('lobbyStatus',bothReady?'Oba sta pripravljena! Prva preizkušnja se odpira ...':both?'Oba igralca sta povezana. Označita pripravljenost.':'Čakamo še drugega raziskovalca ...');document.getElementById('lobbyMessage').textContent=bothReady?'Božiček vaju pričakuje. Prva preizkušnja se odpira!':both?'Odlično! Zdaj naj oba pritisneta gumb za pripravljenost.':'Povej kodo drugemu raziskovalcu in počakaj, da se pridruži.'; if(bothReady){await startPuzzleIfReady();}}
 function subscribeRoom(){if(channel)sb.removeChannel(channel);channel=sb.channel('room-'+roomId).on('postgres_changes',{event:'*',schema:'public',table:'game_players',filter:'room_id=eq.'+roomId},()=>refreshLobby()).subscribe();}
 async function createRoom(){try{status('connectionStatus','Povezovanje ...');await ensureSession();const {data,error}=await sb.rpc('create_game_room',{p_player_name:playerName});if(error)throw error;roomId=data.room_id;roomCode=data.room_code;isReady=false;enterLobby();speak('Soba je ustvarjena. Povej šestmestno kodo drugemu raziskovalcu.');}catch(e){status('connectionStatus','Napaka: '+e.message+' Preveri, ali si izvedel SQL in omogočil Anonymous Sign-ins.');}}
 async function joinRoom(){const code=document.getElementById('roomCodeInput').value.trim();if(!/^\d{6}$/.test(code)){status('joinStatus','Vnesi šestmestno kodo.');return;}try{status('joinStatus','Povezovanje ...');await ensureSession();const {data,error}=await sb.rpc('join_game_room',{p_room_code:code,p_player_name:playerName});if(error)throw error;roomId=data.room_id;roomCode=data.room_code;isReady=false;enterLobby();speak('Pridružil si se skupni sobi. Poišči drugega raziskovalca.');}catch(e){status('joinStatus','Napaka: '+e.message);}}
 async function toggleReady(){if(!roomId)return;const next=!isReady;const {error}=await sb.rpc('set_player_ready',{p_room_id:roomId,p_is_ready:next});if(error){status('lobbyStatus','Napaka: '+error.message);return;}isReady=next;await refreshLobby();}
-async function leaveRoom(){if(channel){await sb.removeChannel(channel);channel=null;}roomId=null;roomCode=null;isReady=false;show('roomChoice');status('connectionStatus','Sobo si zapustil.');}
+
+async function startPuzzleIfReady(){
+  if(!roomId || document.getElementById('puzzle').classList.contains('hidden')===false || document.getElementById('crystalWon').classList.contains('hidden')===false)return;
+  const {data,error}=await sb.rpc('start_first_puzzle',{p_room_id:roomId});
+  if(error){status('lobbyStatus','Napaka pri začetku uganke: '+error.message);return;}
+  await loadPuzzle();
+}
+async function loadPuzzle(){
+  const {data,error}=await sb.from('game_progress').select('stage,matic_contributed,domen_contributed,solved').eq('room_id',roomId).maybeSingle();
+  if(error){status('lobbyStatus','Napaka pri nalaganju uganke: '+error.message);return;}
+  if(!data)return;
+  puzzleState=data;
+  document.body.classList.toggle('domen-mode',playerName==='Domen');
+  if(data.solved || data.stage>=2){show('crystalWon');return;}
+  show('puzzle');
+  document.getElementById('maticClue').classList.toggle('hidden',playerName!=='Matic');
+  document.getElementById('domenClue').classList.toggle('hidden',playerName!=='Domen');
+  document.getElementById('contributeBtn').disabled=(playerName==='Matic'?data.matic_contributed:data.domen_contributed);
+  document.getElementById('contributeBtn').textContent=playerName==='Domen'?'✨':((playerName==='Matic'?data.matic_contributed:data.domen_contributed)?'TVOJ DEL JE ZAPISAN':'MOJ DEL JE PRIPRAVLJEN');
+  const both=data.matic_contributed&&data.domen_contributed;
+  document.getElementById('answerArea').classList.toggle('hidden',!both || playerName!=='Matic');
+  document.getElementById('contributionStatus').innerHTML=['Matic','Domen'].map(n=>{const done=n==='Matic'?data.matic_contributed:data.domen_contributed;return `<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${done?'ready':'waiting'}">${done?'✓ NAMIG DODAN':'Še razmišlja ...'}</span></div>`;}).join('');
+  status('puzzleStatus',both?'Oba dela sta zbrana. Zdaj združita namige in vnesita vrstni red.':'Vsak naj pregleda svoj namig in potrdi, ko ga je prispeval.');
+}
+async function contributeClue(){
+  const {error}=await sb.rpc('submit_puzzle_clue',{p_room_id:roomId});
+  if(error){status('puzzleStatus','Napaka: '+error.message);return;}
+  await loadPuzzle();
+}
+async function submitAnswer(){
+  const answer=document.getElementById('answerInput').value.toUpperCase().replace(/[^RBYG]/g,'');
+  if(answer.length!==4){status('puzzleStatus','Vnesi štiri začetnice barv.');return;}
+  const {data,error}=await sb.rpc('solve_first_puzzle',{p_room_id:roomId,p_answer:answer});
+  if(error){status('puzzleStatus','Napaka: '+error.message);return;}
+  if(data && data.solved){show('crystalWon');speak('Ho, ho, ho! Prvi kristal je obnovljen. Odlično sodelovanje!');}
+  else status('puzzleStatus','Ta vrstni red še ni pravilen. Poskusita znova.');
+}
+function subscribeProgress(){
+  if(progressChannel)sb.removeChannel(progressChannel);
+  progressChannel=sb.channel('progress-'+roomId).on('postgres_changes',{event:'*',schema:'public',table:'game_progress',filter:'room_id=eq.'+roomId},()=>loadPuzzle()).subscribe();
+}
+
+async function leaveRoom(){if(channel){await sb.removeChannel(channel);channel=null;}if(progressChannel){await sb.removeChannel(progressChannel);progressChannel=null;}roomId=null;roomCode=null;isReady=false;show('roomChoice');status('connectionStatus','Sobo si zapustil.');}
 document.getElementById('startBtn').addEventListener('click',()=>{show('choose');speak('Pozdravljena, pogumna raziskovalca. Severni tečaj vaju potrebuje. Najprej izberita vsak svojo oznako.');});
 document.querySelectorAll('[data-player]').forEach(b=>b.addEventListener('click',()=>{playerName=b.dataset.player;document.getElementById('chosenTitle').textContent=playerName;document.getElementById('chosenIcon').textContent=playerName==='Matic'?'🧭':'🦌';show('roomChoice');status('connectionStatus','');if(playerName==='Domen')speak('Domen, pred tabo je čarobna pustolovščina.');else speak('Matic, pripravi se na skrivne namige.');}));
 document.getElementById('createBtn').addEventListener('click',createRoom);
@@ -101,6 +196,9 @@ document.getElementById('showJoinBtn').addEventListener('click',()=>{document.ge
 document.getElementById('joinBtn').addEventListener('click',joinRoom);
 document.getElementById('roomCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom();});
 document.getElementById('readyBtn').addEventListener('click',toggleReady);
+document.getElementById('contributeBtn').addEventListener('click',contributeClue);
+document.getElementById('submitAnswerBtn').addEventListener('click',submitAnswer);
+document.getElementById('domenClueAudio').addEventListener('click',()=>speak('Domen, zeleni jelen mora biti na četrtem mestu. Rumeni jelen ne sme biti na prvem mestu. Poišči Matica in mu pokaži svoja znamenja.'));
 document.getElementById('leaveBtn').addEventListener('click',leaveRoom);
 document.getElementById('backChoose').addEventListener('click',()=>show('choose'));
 document.getElementById('backRoomChoice').addEventListener('click',()=>show('roomChoice'));
