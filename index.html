@@ -337,10 +337,7 @@ function buildMaze(waypoints, branches=[]){
  const last=waypoints[waypoints.length-1];g[last[0]][last[1]]='E';
  return g.map(row=>row.join(''));
 }
-const MAZE_M=buildMaze(
- [[1,1],[1,3],[3,3],[3,1],[5,1],[5,5],[1,5],[1,9],[3,9],[3,7],[5,7],[5,11],[7,11],[7,9],[9,9],[9,5],[11,5],[11,11]],
- [[2,5,0,1,2],[6,1,1,0,2],[7,3,0,1,2],[9,1,1,0,2],[11,8,0,1,2],[5,9,0,1,1]]
-);
+const MAZE_M=["#############", "#S..#.......#", "###.#######.#", "#.#.#.......#", "#.#.#.#####.#", "#.#...#...#.#", "#.#####.#.#.#", "#...#...#...#", "#.#.#.#######", "#.#.#.#...#.#", "#.#.#.#.#.#.#", "#.#.....#..E#", "#############"];
 const MAZE_D=MAZE_M;
 function cloneState(){return JSON.parse(JSON.stringify(sharedGameState||GAME_DEFAULT));}
 async function readGameState(){
