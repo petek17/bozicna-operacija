@@ -20,11 +20,11 @@
 @media(orientation:landscape) and (min-width:700px){.scene{padding:22px}.panel{max-width:900px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-.maze-board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:2px;width:min(100%,760px);margin:18px auto;padding:8px;background:linear-gradient(145deg,#8ab9d0,#d8eff7 45%,#719bb2);border:3px solid #d5f1ff;border-radius:18px;box-shadow:0 12px 30px #0005,inset 0 2px 8px #fff9;touch-action:manipulation}
-.maze-cell{aspect-ratio:1;min-width:0;border-radius:4px;display:grid;place-items:center;padding:0;font-size:clamp(.42rem,1.7vw,1rem);line-height:1;user-select:none;border:0}
+.maze-board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-auto-rows:auto;gap:2px;width:min(100%,760px);margin:18px auto;padding:8px;background:linear-gradient(145deg,#8ab9d0,#d8eff7 45%,#719bb2);border:3px solid #d5f1ff;border-radius:18px;box-shadow:0 12px 30px #0005,inset 0 2px 8px #fff9;touch-action:manipulation}
+.maze-cell{aspect-ratio:1;width:100%;height:auto;min-width:0;min-height:0;border-radius:4px;display:grid;place-items:center;padding:0;font-size:clamp(.42rem,1.7vw,1rem);line-height:1;user-select:none;border:0;appearance:none;-webkit-appearance:none}
 .maze-cell.wall{background:linear-gradient(145deg,#e9f7ff 0%,#9fc5d8 38%,#527f98 100%);box-shadow:inset 0 2px 4px #fff9,inset 0 -3px 4px #31566b88}
-.maze-cell.path{background:linear-gradient(145deg,#fff8e9,#e7f6fb 55%,#c7e4ef);color:#24485b;box-shadow:inset 0 1px 3px #fff}
-.maze-cell.player{background:transparent!important;color:#a91f25;font-size:clamp(.72rem,2.4vw,1.35rem);text-shadow:0 2px 3px #fff,0 3px 5px #15354b;box-shadow:none;z-index:2;transform:scale(.88)}
+.maze-cell.path{background:linear-gradient(145deg,#fff8e9,#e7f6fb 55%,#c7e4ef)!important;color:#24485b;box-shadow:inset 0 1px 3px #fff}
+.maze-cell.player{background:none!important;background-color:transparent!important;border:0!important;-webkit-appearance:none;appearance:none;-webkit-tap-highlight-color:transparent;color:#a91f25!important;font-size:clamp(1.45rem,5vw,2.15rem)!important;line-height:1!important;text-shadow:0 2px 3px #fff,0 3px 5px #15354b;box-shadow:none!important;z-index:5;transform:scale(1.08);opacity:1!important;filter:drop-shadow(0 2px 2px #12384d88);padding:0!important}
 .maze-cell.goal{background:radial-gradient(circle,#fff6bd,#f5c95f 45%,#c58a27);color:#6b4610;box-shadow:0 0 12px #ffe58a,inset 0 1px 4px #fff}
 @media(max-width:600px){.maze-board{padding:4px;gap:1px}.maze-cell{border-radius:2px}}
 .memory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px auto;max-width:560px}
@@ -341,10 +341,7 @@ const MAZE_M=buildMaze(
  [[1,1],[1,3],[3,3],[3,1],[5,1],[5,5],[1,5],[1,9],[3,9],[3,7],[5,7],[5,11],[7,11],[7,9],[9,9],[9,5],[11,5],[11,11]],
  [[2,5,0,1,2],[6,1,1,0,2],[7,3,0,1,2],[9,1,1,0,2],[11,8,0,1,2],[5,9,0,1,1]]
 );
-const MAZE_D=buildMaze(
- [[1,1],[1,7],[5,7],[5,11],[11,11]],
- [[2,1,1,0,2],[3,9,0,1,2],[7,9,0,1,2],[9,5,0,1,2]]
-);
+const MAZE_D=MAZE_M;
 function cloneState(){return JSON.parse(JSON.stringify(sharedGameState||GAME_DEFAULT));}
 async function readGameState(){
  const {data,error}=await sb.from('game_progress').select('stage,game_state').eq('room_id',roomId).maybeSingle();
@@ -373,13 +370,13 @@ async function refreshStage(){
  }catch(e){status('lobbyStatus','Napaka pri sinhronizaciji: '+e.message);}
 }
 function startMaze(){
- if(!mazeInitialized){const g=playerName==='Matic'?MAZE_M:MAZE_D;const saved=sharedGameState.mazePositions?.[playerName];mazePos=Number.isInteger(saved)?saved:g.join('').indexOf('S');mazeDone=!!sharedGameState.maze?.[playerName];mazeInitialized=true;}
+ if(!mazeInitialized){const g=MAZE_M;const saved=sharedGameState.mazePositions?.[playerName];mazePos=Number.isInteger(saved)?saved:g.join('').indexOf('S');mazeDone=!!sharedGameState.maze?.[playerName];mazeInitialized=true;}
  document.getElementById('mazeIntro').textContent=playerName==='Matic'?'Matic, tvoj labirint ima več slepih poti. Pelji sani do izhoda.':'Domen, tvoj labirint je krajši. Pelji sani do izhoda.';
  document.getElementById('mazeRole').textContent=playerName==='Matic'?'🧭 Tvoja pot je zahtevnejša. Vsak korak šteje.':'🦌 Tvoja pot je krajša. Poišči pot do izhoda!';
  renderMaze();
 }
 function renderMaze(){
- const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ const grid=MAZE_M;
  const board=document.getElementById('mazeBoard');board.innerHTML='';
  const cells=grid.join('').split('');
  cells.forEach((v,i)=>{
@@ -396,7 +393,7 @@ function renderMaze(){
 }
 function moveMaze(i){
  if(mazeDone)return;
- const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ const grid=MAZE_M;
  const r=Math.floor(i/13),c=i%13,pr=Math.floor(mazePos/13),pc=mazePos%13;
  if(Math.abs(r-pr)+Math.abs(c-pc)!==1 || grid[r][c]==='#')return;
  mazePos=i;renderMaze();
@@ -405,7 +402,7 @@ function moveMaze(i){
  if(grid[r][c]==='E'){status('mazeStatus','Našel si izhod! Pritisni gumb za potrditev.');}
 }
 async function finishMaze(){
- const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ const grid=MAZE_M;
  if(grid[Math.floor(mazePos/13)][mazePos%13]!=='E'){status('mazeStatus','Sani morajo najprej priti do zvezde na izhodu.');return;}
  try{
   const next=cloneState();next.maze[playerName]=true;
@@ -513,7 +510,7 @@ document.getElementById('joinBtn').addEventListener('click',joinRoom);
 document.getElementById('roomCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom();});
 document.getElementById('readyBtn').addEventListener('click',toggleReady);
 document.getElementById('continueBtn').addEventListener('click',async()=>{try{const currentStage=await readGameState();if(currentStage<2){await saveGameState(cloneState(),2);}await refreshStage();}catch(e){status('wonStatus','Napaka pri nadaljevanju: '+e.message);}});
-document.getElementById('mazeResetBtn').addEventListener('click',async()=>{const g=playerName==='Matic'?MAZE_M:MAZE_D;mazePos=g.join('').indexOf('S');mazeDone=false;const n=cloneState();n.mazePositions[playerName]=mazePos;try{await saveGameState(n,2);}catch(e){status('mazeStatus','Napaka: '+e.message);}renderMaze();status('mazeStatus','');});
+document.getElementById('mazeResetBtn').addEventListener('click',async()=>{const g=MAZE_M;mazePos=g.join('').indexOf('S');mazeDone=false;const n=cloneState();n.mazePositions[playerName]=mazePos;try{await saveGameState(n,2);}catch(e){status('mazeStatus','Napaka: '+e.message);}renderMaze();status('mazeStatus','');});
 document.getElementById('mazeFinishBtn').addEventListener('click',finishMaze);
 document.getElementById('endingSantaBtn').addEventListener('click',()=>speak('Matic in Domen, uspelo vama je! Vsak od vaju je prispeval nekaj posebnega. Dokazala sta, da lahko z bistrimi glavami, pogumom in sodelovanjem rešita tudi najtežjo skrivnost. Hvala, moja junaka!'));
 
