@@ -100,16 +100,15 @@
 <style>
 .fire-room{background:radial-gradient(ellipse at center,#44250f 0,#1d1b25 72%);border:1px solid #d88a36;border-radius:22px;padding:clamp(12px,2vw,24px)}
 .fire-legend,.mirror-trays{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}
-.fire-legend span{background:#ffffff12;border:1px solid #ffffff25;border-radius:12px;padding:8px 12px}
+.fire-legend span{display:flex;align-items:center;gap:8px;background:#ffffff12;border:1px solid #ffffff25;border-radius:12px;padding:8px 12px;font-weight:800}.fire-icon{width:34px;height:34px;flex:none;filter:drop-shadow(0 0 7px #ffbd55)}
 .mirror-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;width:min(100%,520px);margin:14px auto;padding:8px;background:linear-gradient(135deg,#402c28,#191d27);border:3px solid #a87945;border-radius:16px;aspect-ratio:1}
 .mirror-cell{background:linear-gradient(145deg,#293847,#152333);border:1px solid #a8c6d544;border-radius:8px;display:grid;place-items:center;min-width:0;min-height:0}
-.mirror-piece,.mirror-on-board{display:grid;place-items:center;gap:1px;background:linear-gradient(145deg,#d9f4ff,#527a91 50%,#d9b77b);color:#183044;border:2px solid #e8d29b;border-radius:10px;box-shadow:0 3px 8px #0008;font-size:clamp(20px,4vw,32px);width:80%;height:80%;cursor:grab;touch-action:none}
-.mirror-piece small,.mirror-on-board small{font-size:9px;font-weight:900;line-height:1}
+.mirror-piece,.mirror-on-board{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:linear-gradient(145deg,#d9f4ff,#527a91 50%,#d9b77b);color:#183044;border:2px solid #e8d29b;border-radius:10px;box-shadow:0 3px 8px #0008;width:80%;height:80%;cursor:grab;touch-action:none;overflow:hidden}.mirror-piece small,.mirror-on-board small{font-size:9px;font-weight:900;line-height:1;z-index:1}.mirror-svg{width:82%;height:72%;display:block;overflow:visible}.mirror-on-board .mirror-svg{width:90%;height:76%}.mirror-piece.theirs{opacity:.62}
 .mirror-piece.theirs{opacity:.55;cursor:default}
 .mirror-on-board{width:90%;height:90%;font-size:clamp(18px,3vw,27px)}
 .mirror-tray{flex:1;min-width:130px;text-align:left;background:#ffffff0b;border:1px solid #ffffff22;border-radius:12px;padding:10px}
 .mirror-pieces{display:flex;gap:8px;margin-top:8px}
-.mirror-piece{width:58px;height:58px;flex:none}
+.mirror-piece{width:66px;height:66px;flex:none}.mirror-piece .mirror-svg{width:86%;height:76%}.board-marker{width:88%;height:88%;display:grid;place-items:center;text-align:center;font-size:clamp(19px,4vw,30px);line-height:1.05}.board-marker small{display:block;font-size:8px;font-weight:900;color:#d9e8f4}.laser-marker{filter:drop-shadow(0 0 6px #ffb13b)}.crystal-marker{filter:drop-shadow(0 0 7px #ff6a2a);animation:crystalPulse 1.4s infinite alternate}
 .fire-ray-result{min-height:28px;margin-top:12px;font-weight:800}
 .beam-animation{font-size:clamp(22px,5vw,38px);letter-spacing:.08em;animation:beamGlow 1s linear infinite alternate}
 .success-beam{color:#ffd47a;text-shadow:0 0 16px #ff8d24}
@@ -454,6 +453,7 @@ function startMaze(){
  renderMaze();
 }
 function renderMaze(){
+ if(!mazeIntroPlayed){mazeIntroPlayed=true;speak('Začaran snežni labirint čaka na vaju.');}
  const grid=MAZE_M;
  const board=document.getElementById('mazeBoard');
  if(!board.dataset.dragBound){
@@ -549,6 +549,7 @@ async function flipMemory(i){
      const firstCard=Number.isInteger(firstIndex)?memoryDeck[firstIndex]:null;
      const secondCard=Number.isInteger(secondIndex)?memoryDeck[secondIndex]:null;
      if(firstCard&&secondCard&&firstCard.v===secondCard.v){mm.matched=[...mm.matched,firstIndex,secondIndex];}
+     else{speak('Ta par se ne ujema. Poskusita znova.');}
      mm.opened=[];mm.first=null;mm.second=null;mm.turn='Domen';
      const complete=mm.matched.length===20;
      await saveGameState(fresh,complete?4:3);memoryBusy=false;
@@ -661,11 +662,19 @@ function renderFinal(){
   const defaults={Matic:[{r:2,c:2,o:'down'},{r:4,c:2,o:'right'}],Domen:[{r:4,c:4,o:'up'},{r:2,c:4,o:'right'}]};
   const mirrors=f.mirrors||defaults;
   const boardRows=6,boardCols=6;
-  const mirrorArt=(o)=>o==='down'?'◢':o==='up'?'◤':o==='right'?'◥':'◣';
+  const mirrorArt=(o)=>{
+   const slash=o==='down'||o==='right';
+   const line=slash?'M22 10 L78 66':'M22 66 L78 10';
+   const a=slash?'M10 10 L30 10 L30 30':'M10 66 L30 66 L30 46';
+   const b=slash?'M70 46 L90 46 L90 66':'M70 10 L90 10 L90 30';
+   return `<svg class="mirror-svg" viewBox="0 0 100 76" role="img" aria-label="Poševno odsevno ogledalo"><path d="${a}" fill="none" stroke="#fff4c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${b}" fill="none" stroke="#fff4c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="${line}" stroke="#193448" stroke-width="13" stroke-linecap="round"/><path d="${line}" stroke="#e9fbff" stroke-width="7" stroke-linecap="round"/><path d="${line}" stroke="#75c9e8" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="38" r="3" fill="#fff"/></svg>`;
+  };
+  const laserIcon=`<svg class="fire-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 18h20l8 6-8 6H5z" fill="#d5e8f4" stroke="#fff1c8" stroke-width="2"/><path d="M33 24h12M37 17l8 7-8 7" fill="none" stroke="#ffb52e" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="24" r="4" fill="#4d7893"/></svg>`;
+  const crystalIcon=`<svg class="fire-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M16 4h16l12 15-20 25L4 19z" fill="#ff9b27" stroke="#ffe2a0" stroke-width="2.5"/><path d="M16 4l8 40 8-40M4 19h40M16 4l-1 15 9 25 9-25-1-15" fill="none" stroke="#fff0c1" stroke-width="1.7" opacity=".9"/><path d="M24 11l-5 9 6 4 7-5z" fill="#fff3c6" opacity=".75"/></svg>`;
   area.innerHTML=`<div class="final-task fire-room">
    <h3>3. Ognjeni kristal · Soba z ogledali</h3>
-   <p>Vir svetlobe je na levi, ognjeni kristal na desni. Vsak ima dve ogledali. Povlecita ju na prava mesta.</p>
-   <div class="fire-legend"><span>☀️ VIR SVETLOBE</span><span>🔥 KRISTAL</span></div>
+   <p>Laser pošlje svetlobni žarek z leve proti desni. Ogledala ga odbijejo pod kotom. Premaknita jih tako, da žarek zadene kristal.</p>
+   <div class="fire-legend"><span>${laserIcon} VIR LASERJA</span><span>${crystalIcon} OGNJENI KRISTAL</span></div>
    <div class="mirror-board" id="mirrorBoard" style="--cols:${boardCols}">
     ${Array.from({length:boardRows*boardCols},(_,i)=>`<div class="mirror-cell" data-cell="${Math.floor(i/boardCols)},${i%boardCols}"></div>`).join('')}
    </div>
@@ -679,6 +688,8 @@ function renderFinal(){
   const board=area.querySelector('#mirrorBoard');
   const paint=()=>{
    board.querySelectorAll('.mirror-cell').forEach(cell=>{cell.innerHTML='';});
+   const source=board.querySelector('[data-cell="0,0"]');if(source)source.innerHTML='<div class="board-marker laser-marker">🔦<small>LASER</small></div>';
+   const target=board.querySelector('[data-cell="5,5"]');if(target)target.innerHTML='<div class="board-marker crystal-marker">💎<small>KRISTAL</small></div>';
    ['Matic','Domen'].forEach(owner=>(mirrors[owner]||[]).forEach((m,i)=>{
     if(m.r<0||m.c<0)return;
     const cell=board.querySelector(`[data-cell="${m.r},${m.c}"]`);
@@ -736,6 +747,7 @@ function renderFinal(){
    await new Promise(r=>setTimeout(r,1800));await updateFinal('fire');
   };
  }else{
+  if(!doorsIntroPlayed){doorsIntroPlayed=true;speak('Vsi trije kristali so aktivirani. Čarobna vrata se lahko odprejo.');}
   area.innerHTML=`<div class="final-task"><h3>Vsi trije kristali so aktivirani!</h3><p>Skupaj položita roki na zadnjo zvezdo in odpri vrata.</p><div class="final-options"><button id="openDoors" class="btn">ODPRI ČAROBNA VRATA ✨</button></div></div>`;
   area.querySelector('#openDoors').onclick=async()=>{try{const n=cloneState();n.done=true;await saveGameState(n,5);await refreshStage();speak('Matic in Domen, uspelo vama je! Božič je rešen!');}catch(e){status('finalStatus','Napaka: '+e.message);}};
  }
