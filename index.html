@@ -8,7 +8,7 @@
 <title>Božična operacija · Projekt Zadnja zvezda</title>
 <style>
 :root{color-scheme:dark;--navy:#071b2b;--panel:#102b3c;--gold:#f6d58a;--ice:#bfe9f3;--muted:#a9c1cb;--green:#9ed7b5;--red:#e99a9a}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#24516a 0,#102d42 36%,#071b2b 75%);color:#f7f5ed}body{min-height:100svh;overflow-x:hidden}button,input{font:inherit;touch-action:manipulation}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);position:relative;isolation:isolate}.scene:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 60%),radial-gradient(2px 2px at 80% 24%,#fff8 50%,transparent 60%),radial-gradient(1.5px 1.5px at 64% 72%,#fff8 50%,transparent 60%),radial-gradient(2px 2px at 30% 82%,#fff7 50%,transparent 60%)}.wrap{width:min(100%,980px);text-align:center}.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-size:.76rem;font-weight:750}.title{font-family:Georgia,serif;font-weight:600;line-height:1.04;font-size:clamp(2.5rem,7vw,5.4rem);margin:.55rem 0;color:#fff4d8;text-shadow:0 5px 35px #f4c86b33}.subtitle{color:#c6d9df;font-size:clamp(1rem,2vw,1.25rem);max-width:660px;margin:0 auto 1.5rem;line-height:1.55}.star{width:clamp(112px,20vw,190px);aspect-ratio:1;margin:0 auto 1.3rem;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 30px #f5d17c66)}.star:before{content:"✦";font-size:clamp(7rem,18vw,11rem);line-height:1;color:var(--gold);text-shadow:0 0 12px #fff3bd,0 0 55px #f6d58a99;animation:pulse 3s ease-in-out infinite}.orbit{position:absolute;inset:7%;border:1px solid #f6d58a66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}.orbit.two{inset:0;transform:rotateY(67deg) rotate(-25deg)}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.18)}}.panel{background:linear-gradient(145deg,#17394cdd,#0b2233ee);border:1px solid #b9dbe433;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 24px 80px #0005,inset 0 1px #fff1;backdrop-filter:blur(14px);max-width:760px;margin:0 auto}.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}.btn{min-height:58px;padding:15px 24px;border:1px solid #f6d58a99;border-radius:18px;background:linear-gradient(135deg,#f8df9f,#d9a94f);color:#1d2630;font-weight:850;font-size:1.02rem;box-shadow:0 8px 25px #0003;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#17394c;color:#f7f5ed;border-color:#a8d8e766}.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.player{border:1px solid #b9dbe455;border-radius:22px;padding:22px 14px;background:#ffffff09;cursor:pointer;min-height:190px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.avatar{font-size:clamp(3.5rem,8vw,5rem)}.player strong{font-size:1.35rem}.player small{color:#b9d1da;font-size:.9rem}.hidden{display:none!important}.mission-icon{font-size:clamp(5rem,14vw,8rem);margin:8px auto;text-shadow:0 0 35px #f6d58a66}.mission-title{font:600 clamp(2rem,5vw,3.4rem) Georgia,serif;color:#fff1ca;margin:.5rem 0 1rem}.mission-copy{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;color:#d4e4e9;max-width:640px;margin:auto}.crystals{display:flex;justify-content:center;gap:clamp(9px,2vw,18px);margin:24px 0}.crystal{width:clamp(35px,6vw,52px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #bfe9f355;border-radius:14px;background:#ffffff0b;color:#8daab5;font-size:1.35rem}.hint{font-size:.88rem;color:#a9c1cb;margin-top:18px}.footer{margin-top:24px;color:#91aeb9;font-size:.8rem}.sound{position:fixed;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid #bfe9f366;background:#102b3c;color:#fff;font-size:1.2rem;cursor:pointer}.field{width:min(100%,420px);min-height:58px;padding:14px 18px;border-radius:16px;border:1px solid #bfe9f366;background:#071b2b;color:#fff;text-align:center;font-size:1.2rem;letter-spacing:.12em;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6d58a22}.status{min-height:26px;color:var(--ice);margin:14px auto 0;line-height:1.45}.room-code{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;letter-spacing:.18em;color:var(--gold);margin:12px 0;text-shadow:0 0 28px #f6d58a55}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px auto;max-width:560px}.player-status{padding:18px 10px;border:1px solid #b9dbe455;border-radius:18px;background:#ffffff09}.player-status .face{font-size:2.5rem}.player-status strong{display:block;margin:7px}.ready{color:var(--green);font-weight:800}.waiting{color:#a9c1cb}.tiny{font-size:.82rem;color:#9eb8c2}.notice{color:#f3d9a1;font-size:.9rem;line-height:1.5;margin:16px auto;max-width:600px}.domen-mode #puzzle .eyebrow,.domen-mode #puzzle .mission-icon,.domen-mode #puzzle .mission-title,.domen-mode #puzzle>.panel>.mission-copy,.domen-mode #puzzle .crystals,.domen-mode #puzzle .tiny,.domen-mode #puzzle #contributionStatus,.domen-mode #puzzle #puzzleStatus{display:none!important}.domen-mode #puzzle #contributeBtn{display:none!important}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:ui-rounded,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#24516a 0,#102d42 36%,#071b2b 75%);color:#f7f5ed}body{min-height:100svh;overflow-x:hidden}button,input{font:inherit;touch-action:none}.scene{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,48px);position:relative;isolation:isolate}.scene:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(2px 2px at 12% 18%,#fff9 50%,transparent 60%),radial-gradient(2px 2px at 80% 24%,#fff8 50%,transparent 60%),radial-gradient(1.5px 1.5px at 64% 72%,#fff8 50%,transparent 60%),radial-gradient(2px 2px at 30% 82%,#fff7 50%,transparent 60%)}.wrap{width:min(100%,980px);text-align:center}.eyebrow{letter-spacing:.2em;text-transform:uppercase;color:var(--ice);font-size:.76rem;font-weight:750}.title{font-family:Georgia,serif;font-weight:600;line-height:1.04;font-size:clamp(2.5rem,7vw,5.4rem);margin:.55rem 0;color:#fff4d8;text-shadow:0 5px 35px #f4c86b33}.subtitle{color:#c6d9df;font-size:clamp(1rem,2vw,1.25rem);max-width:660px;margin:0 auto 1.5rem;line-height:1.55}.star{width:clamp(112px,20vw,190px);aspect-ratio:1;margin:0 auto 1.3rem;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 30px #f5d17c66)}.star:before{content:"✦";font-size:clamp(7rem,18vw,11rem);line-height:1;color:var(--gold);text-shadow:0 0 12px #fff3bd,0 0 55px #f6d58a99;animation:pulse 3s ease-in-out infinite}.orbit{position:absolute;inset:7%;border:1px solid #f6d58a66;border-radius:50%;transform:rotateX(68deg) rotate(25deg)}.orbit.two{inset:0;transform:rotateY(67deg) rotate(-25deg)}@keyframes pulse{50%{transform:scale(1.07);filter:brightness(1.18)}}.panel{background:linear-gradient(145deg,#17394cdd,#0b2233ee);border:1px solid #b9dbe433;border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 24px 80px #0005,inset 0 1px #fff1;backdrop-filter:blur(14px);max-width:760px;margin:0 auto}.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:1.3rem}.btn{min-height:58px;padding:15px 24px;border:1px solid #f6d58a99;border-radius:18px;background:linear-gradient(135deg,#f8df9f,#d9a94f);color:#1d2630;font-weight:850;font-size:1.02rem;box-shadow:0 8px 25px #0003;cursor:pointer}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.secondary{background:#17394c;color:#f7f5ed;border-color:#a8d8e766}.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}.player{border:1px solid #b9dbe455;border-radius:22px;padding:22px 14px;background:#ffffff09;cursor:pointer;min-height:190px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}.avatar{font-size:clamp(3.5rem,8vw,5rem)}.player strong{font-size:1.35rem}.player small{color:#b9d1da;font-size:.9rem}.hidden{display:none!important}.mission-icon{font-size:clamp(5rem,14vw,8rem);margin:8px auto;text-shadow:0 0 35px #f6d58a66}.mission-title{font:600 clamp(2rem,5vw,3.4rem) Georgia,serif;color:#fff1ca;margin:.5rem 0 1rem}.mission-copy{font-size:clamp(1.05rem,2.4vw,1.3rem);line-height:1.55;color:#d4e4e9;max-width:640px;margin:auto}.crystals{display:flex;justify-content:center;gap:clamp(9px,2vw,18px);margin:24px 0}.crystal{width:clamp(35px,6vw,52px);aspect-ratio:1;display:grid;place-items:center;border:1px solid #bfe9f355;border-radius:14px;background:#ffffff0b;color:#8daab5;font-size:1.35rem}.hint{font-size:.88rem;color:#a9c1cb;margin-top:18px}.footer{margin-top:24px;color:#91aeb9;font-size:.8rem}.sound{position:fixed;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:1px solid #bfe9f366;background:#102b3c;color:#fff;font-size:1.2rem;cursor:pointer}.field{width:min(100%,420px);min-height:58px;padding:14px 18px;border-radius:16px;border:1px solid #bfe9f366;background:#071b2b;color:#fff;text-align:center;font-size:1.2rem;letter-spacing:.12em;outline:none}.field:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f6d58a22}.status{min-height:26px;color:var(--ice);margin:14px auto 0;line-height:1.45}.room-code{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:900;letter-spacing:.18em;color:var(--gold);margin:12px 0;text-shadow:0 0 28px #f6d58a55}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:24px auto;max-width:560px}.player-status{padding:18px 10px;border:1px solid #b9dbe455;border-radius:18px;background:#ffffff09}.player-status .face{font-size:2.5rem}.player-status strong{display:block;margin:7px}.ready{color:var(--green);font-weight:800}.waiting{color:#a9c1cb}.tiny{font-size:.82rem;color:#9eb8c2}.notice{color:#f3d9a1;font-size:.9rem;line-height:1.5;margin:16px auto;max-width:600px}.domen-mode #puzzle .eyebrow,.domen-mode #puzzle .mission-icon,.domen-mode #puzzle .mission-title,.domen-mode #puzzle>.panel>.mission-copy,.domen-mode #puzzle .crystals,.domen-mode #puzzle .tiny,.domen-mode #puzzle #contributionStatus,.domen-mode #puzzle #puzzleStatus{display:none!important}.domen-mode #puzzle #contributeBtn{display:none!important}
 
 .reindeer-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.5vw,14px);align-items:end;max-width:760px;margin:12px auto 4px;touch-action:pan-y}
 .deer-card{position:relative;min-width:0;min-height:clamp(132px,22vw,205px);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px;padding:10px 4px 12px;border:1px solid #b9dbe455;border-radius:20px;background:linear-gradient(180deg,#ffffff12,#071b2b66);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;transition:transform .16s ease,border-color .16s ease,background .16s ease}
@@ -20,7 +20,7 @@
 @media(orientation:landscape) and (min-width:700px){.scene{padding:22px}.panel{max-width:900px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
-.maze-board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-auto-rows:auto;gap:2px;width:min(100%,760px);margin:18px auto;padding:8px;background:linear-gradient(145deg,#8ab9d0,#d8eff7 45%,#719bb2);border:3px solid #d5f1ff;border-radius:18px;box-shadow:0 12px 30px #0005,inset 0 2px 8px #fff9;touch-action:manipulation}
+.maze-board{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));grid-auto-rows:auto;gap:2px;width:min(100%,760px);margin:18px auto;padding:8px;background:linear-gradient(145deg,#8ab9d0,#d8eff7 45%,#719bb2);border:3px solid #d5f1ff;border-radius:18px;box-shadow:0 12px 30px #0005,inset 0 2px 8px #fff9;touch-action:none}
 .maze-cell{aspect-ratio:1;width:100%;height:auto;min-width:0;min-height:0;border-radius:4px;display:grid;place-items:center;padding:0;font-size:clamp(.42rem,1.7vw,1rem);line-height:1;user-select:none;border:0;appearance:none;-webkit-appearance:none}
 .maze-cell.wall{background:linear-gradient(145deg,#e9f7ff 0%,#9fc5d8 38%,#527f98 100%);box-shadow:inset 0 2px 4px #fff9,inset 0 -3px 4px #31566b88}
 .maze-cell.path{background:linear-gradient(145deg,#fff8e9,#e7f6fb 55%,#c7e4ef)!important;color:#24485b;box-shadow:inset 0 1px 3px #fff}
@@ -62,6 +62,22 @@
 .pipe-rotate:disabled{opacity:.45}
 .pipe-state{font-size:.75rem;color:#c8e7ef;min-height:1.1em}
 @media(max-width:520px){.pipe-row{gap:6px}.pipe-piece{padding:9px 3px}.pipe-label{font-size:.7rem}.pipe-rotate{font-size:.72rem;padding:8px 5px}}
+
+
+.water-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:min(100%,440px);margin:18px auto;padding:10px;border-radius:18px;background:linear-gradient(145deg,#244c6a,#102b45);border:2px solid #9edcf5;box-shadow:inset 0 2px 8px #fff4,0 8px 18px #0004}
+.water-tile{position:relative;aspect-ratio:1;border:2px solid #8fc5e1;border-radius:12px;background:linear-gradient(145deg,#7da8c7,#315a7e 65%,#1d3e60);display:grid;place-items:center;color:#fff;min-width:0;padding:2px;box-shadow:inset 0 2px 6px #fff5,0 3px 5px #0004}
+.water-tile:disabled{opacity:1}
+.water-tile.fixed{background:radial-gradient(circle,#d9f9ff,#4eb8e5 70%,#1c5d8a);border-color:#d6f7ff}
+.water-pipe{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;color:#d9f7ff;text-shadow:0 2px 2px #16445f,0 0 9px #56d9ff;transform:rotate(var(--rot));display:block;line-height:1}
+.water-tile small{position:absolute;bottom:2px;font-size:clamp(.42rem,1.4vw,.62rem);font-weight:900;letter-spacing:.04em;color:#fff;text-shadow:0 1px 3px #003}
+.earth-order{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;max-width:620px;margin:18px auto}
+.earth-slot{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 3px;border-radius:14px;background:linear-gradient(145deg,#1d503f,#123a30);border:1px solid #8ecba6}
+.earth-position{font-size:.75rem;color:#c9f1d7;font-weight:900}
+.earth-symbol{font-size:clamp(1.7rem,5vw,2.7rem);line-height:1.2}
+.earth-move{display:flex;gap:4px}
+.earth-move button{border:0;border-radius:7px;padding:5px 8px;background:#d8f0df;color:#17402d;font-weight:900}
+.earth-move button:disabled{opacity:.3}
+@media(max-width:480px){.water-grid{gap:4px;padding:6px}.water-tile{border-radius:8px}.earth-order{gap:4px}.earth-slot{padding:6px 1px}}
 
 </style>
 </head>
@@ -323,7 +339,7 @@ function subscribeProgress(){
 }
 
 
-const GAME_DEFAULT={maze:{Matic:false,Domen:false},mazePositions:{Matic:null,Domen:null},memory:{opened:[],matched:[],turn:'Domen',first:null,second:null},final:{water:false,earth:false,fire:false,fireUnlocked:false,waterPath:[],plantMap:[],mirror:0},done:false};
+const GAME_DEFAULT={maze:{Matic:false,Domen:false},mazePositions:{Matic:null,Domen:null},memory:{opened:[],matched:[],turn:'Domen',first:null,second:null},final:{water:false,earth:false,fire:false,fireUnlocked:false,waterPath:null,plantMap:['🍄','🪨','🌲','🍃','🌸'],mirror:0},done:false};
 function buildMaze(waypoints, branches=[]){
  const size=13, g=Array.from({length:size},()=>Array(size).fill('#'));
  const carve=(r,c)=>{if(r>=0&&r<size&&c>=0&&c<size)g[r][c]='.';};
@@ -348,6 +364,7 @@ async function readGameState(){
  if(!sharedGameState.mazePositions)sharedGameState.mazePositions={Matic:null,Domen:null};
  if(!sharedGameState.memory)sharedGameState.memory=JSON.parse(JSON.stringify(GAME_DEFAULT.memory));
  if(!sharedGameState.final)sharedGameState.final=JSON.parse(JSON.stringify(GAME_DEFAULT.final));
+ if(!Array.isArray(sharedGameState.final.plantMap)||sharedGameState.final.plantMap.length!==5)sharedGameState.final.plantMap=['🍄','🪨','🌲','🍃','🌸'];
  return data?.stage||1;
 }
 async function saveGameState(next,stage){
@@ -368,16 +385,41 @@ async function refreshStage(){
 }
 function startMaze(){
  if(!mazeInitialized){const g=MAZE_M;const saved=sharedGameState.mazePositions?.[playerName];mazePos=Number.isInteger(saved)?saved:g.join('').indexOf('S');mazeDone=!!sharedGameState.maze?.[playerName];mazeInitialized=true;}
- document.getElementById('mazeIntro').textContent=playerName==='Matic'?'Matic, tvoj labirint ima več slepih poti. Pelji sani do izhoda.':'Domen, tvoj labirint je krajši. Pelji sani do izhoda.';
- document.getElementById('mazeRole').textContent=playerName==='Matic'?'🧭 Tvoja pot je zahtevnejša. Vsak korak šteje.':'🦌 Tvoja pot je krajša. Poišči pot do izhoda!';
+ document.getElementById('mazeIntro').textContent=playerName+', oba imata enak labirint. Poišči pravo pot do izhoda.';
+ document.getElementById('mazeRole').textContent='🧭🦌 Isti labirint, vsak svoje sani. Oba morata priti do zlate zvezde.';
  renderMaze();
 }
 function renderMaze(){
  const grid=MAZE_M;
- const board=document.getElementById('mazeBoard');board.innerHTML='';
+ const board=document.getElementById('mazeBoard');
+ if(!board.dataset.dragBound){
+  board.dataset.dragBound='1';
+  let dragging=false,lastIndex=-1;
+  board.addEventListener('pointerdown',e=>{
+   const cell=e.target.closest('.maze-cell');
+   if(!cell||!cell.classList.contains('player')||mazeDone)return;
+   dragging=true;lastIndex=mazePos;
+   try{board.setPointerCapture(e.pointerId);}catch(_){}
+   e.preventDefault();
+  });
+  board.addEventListener('pointermove',e=>{
+   if(!dragging)return;
+   const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.maze-cell');
+   if(!cell)return;
+   const idx=Number(cell.dataset.index);
+   if(Number.isInteger(idx)&&idx!==lastIndex){
+    const before=mazePos;moveMaze(idx);
+    if(mazePos!==before)lastIndex=idx;
+   }
+   e.preventDefault();
+  });
+  const stop=()=>{dragging=false;lastIndex=-1;};
+  board.addEventListener('pointerup',stop);board.addEventListener('pointercancel',stop);board.addEventListener('lostpointercapture',stop);
+ }
+ board.innerHTML='';
  const cells=grid.join('').split('');
  cells.forEach((v,i)=>{
-  const el=document.createElement('button');el.type='button';el.className='maze-cell '+(v==='#'?'wall':'path');
+  const el=document.createElement('button');el.type='button';el.dataset.index=String(i);el.className='maze-cell '+(v==='#'?'wall':'path');
   if(v==='E')el.classList.add('goal');
   if(i===mazePos){el.classList.add('player');el.textContent='🛷';}
   else if(v==='S')el.textContent='🏁';else if(v==='E')el.textContent='⭐';else el.textContent='';
@@ -410,7 +452,7 @@ async function finishMaze(){
  }catch(e){status('mazeStatus','Napaka pri shranjevanju: '+e.message);}
 }
 const MEMORY_PAIRS=['🦌','⛄','🎁','🔔','🎄','⭐','❄️','🍬','🍪','🧤'];
-function shuffledDeck(){const order=[0,10,1,11,2,12,3,13,4,14,5,15,6,16,7,17,8,18,9,19];return order.map(id=>({id,v:MEMORY_PAIRS[Math.floor(id/2)]}));}
+function shuffledDeck(){const order=[13, 2, 18, 7, 0, 15, 9, 4, 17, 11, 6, 19, 1, 14, 8, 3, 16, 5, 12, 10];return order.map(id=>({id,v:MEMORY_PAIRS[Math.floor(id/2)]}));}
 let memoryDeck=shuffledDeck();
 function renderMemory(){
  const m=sharedGameState.memory||GAME_DEFAULT.memory;
@@ -448,41 +490,106 @@ async function flipMemory(i){
   }
  }catch(e){memoryBusy=false;status('memoryStatus','Napaka: '+e.message);}
 }
+function rotateMask(mask,turns){
+ let out=mask;
+ for(let t=0;t<(turns%4);t++)out=((out<<1)&15)|((out>>3)&1);
+ return out;
+}
+function pipeGlyph(mask){
+ const glyphs={5:'│',10:'─',3:'└',6:'┌',12:'┐',9:'┘',15:'✚',1:'╵',2:'╶',4:'╷',8:'╴'};
+ return glyphs[mask]||'╳';
+}
+function waterConnected(masks){
+ const q=[0],seen=new Set([0]),bits=[[-1,0,1,4],[0,1,2,8],[1,0,4,1],[0,-1,8,2]];
+ while(q.length){
+  const i=q.shift(),r=Math.floor(i/4),c=i%4;
+  if(i===15)return true;
+  for(const [dr,dc,bit,opp] of bits){
+   const nr=r+dr,nc=c+dc,j=nr*4+nc;
+   if(nr<0||nr>3||nc<0||nc>3||seen.has(j))continue;
+   if((masks[i]&bit)&&(masks[j]&opp)){seen.add(j);q.push(j);}
+  }
+ }
+ return false;
+}
+async function earthMove(index,delta){
+ if(playerName!=='Domen')return;
+ const n=cloneState(),a=[...(n.final.plantMap||['🍄','🪨','🌲','🍃','🌸'])],j=index+delta;
+ if(j<0||j>=5)return;
+ [a[index],a[j]]=[a[j],a[index]];n.final.plantMap=a;
+ try{await saveGameState(n,4);renderFinal();}catch(e){status('finalStatus','Napaka pri shranjevanju simbolov: '+e.message);}
+}
 function renderFinal(){
  const f=sharedGameState.final||GAME_DEFAULT.final;
  ['water','earth','fire'].forEach(k=>document.getElementById('socket'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',!!f[k]));
  document.getElementById('finalCrystals').innerHTML=[['water','💧 Vodni'],['earth','🌱 Zemljin'],['fire','🔥 Ognjeni']].map(([k,t])=>`<span class="${f[k]?'active':''}">${t}</span>`).join('');
  const area=document.getElementById('finalPuzzleArea');
  if(!f.water){
-  const rotations=Array.isArray(f.waterPath)&&f.waterPath.length===3?f.waterPath:[0,0,0];
-  const symbols=['│','└','┐'];
-  const labels=['Prvi odsek','Srednji zavoj','Zadnji odsek'];
+  const route=[0,1,5,9,10,14,15];
+  const solution={0:2,1:12,5:5,9:3,10:12,14:3,15:8};
+  const baseTypes=[2,12,10,5,5,5,10,3,12,3,12,5,10,3,3,8];
+  const saved=Array.isArray(f.waterPath)&&f.waterPath.length===16?f.waterPath:null;
+  const rotations=saved||baseTypes.map((_,i)=>i===0||i===15?0:([1,5,9,10,14].includes(i)?1:((i+2)%4)));
+  const masks=baseTypes.map((m,i)=>rotateMask(m,rotations[i]));
+  const names=['Zahod','Sever','Vzhod','Jug'];
+  const clue=`<div class="water-hint"><b>Maticovi namigi</b><ol>
+   <li>Voda iz izvira najprej steče proti vzhodu.</li>
+   <li>Prvi večji zavoj jo usmeri proti jugu.</li>
+   <li>Na poti skozi sredino se znova obrne proti vzhodu.</li>
+   <li>Pred kristalom mora voda zaviti proti jugu in nato proti vzhodu.</li>
+  </ol><p>Namigi opisujejo pot, ne položajev posameznih cevi. Domen mora iz povezav sestaviti neprekinjeno pot.</p></div>`;
   area.innerHTML=`<div class="final-task water-task">
-   <h3>1. Vodni kristal · Sestavita vodno pot</h3>
-   <p><b>Matic:</b> preberi namige in povej Domnu, kako naj obrne cevi.</p>
-   <div class="water-hint"><b>Maticovi namigi</b><ol><li>Prvi odsek mora biti postavljen navpično.</li><li>Srednji odsek mora zaviti v desno.</li><li>Zadnji odsek mora biti obrnjen navzdol.</li></ol></div>
-   <p><b>Domen:</b> zavrti vsak kos cevi, da voda lahko steče od izvira do kristala.</p>
-   <div class="pipe-row">${rotations.map((v,i)=>`<div class="pipe-piece"><span class="pipe-label">${labels[i]}</span><div class="pipe-tile"><span class="pipe-glyph" style="transform:rotate(${v*90}deg)">${symbols[i]}</span></div><button class="pipe-rotate" data-pipe="${i}" ${playerName!=='Domen'?'disabled':''}>⟳ ZAVRTI</button><span class="pipe-state">${v===([0,1,2][i])?'✓ Pravilna smer':'Obrni cev'}</span></div>`).join('')}</div>
+   <h3>1. Vodni kristal · Povežita izvir in kristal</h3>
+   <p><b>Matic:</b> preberi namige in Domnu pomagaj najti pot.</p>
+   ${playerName==='Matic'?clue:'<p class="tiny">Matic ima namige. Skupaj poiščita pot od zgornjega levega do spodnjega desnega kota.</p>'}
+   <p><b>Domen:</b> obračaj cevi. Vsak kos mora biti povezan s sosednjim.</p>
+   <div class="water-grid" id="waterGrid">${baseTypes.map((m,i)=>{
+    const fixed=i===0||i===15;
+    return `<button class="water-tile ${fixed?'fixed':''}" data-tile="${i}" ${playerName!=='Domen'||fixed?'disabled':''} aria-label="Cev ${i+1}"><span class="water-pipe" style="--rot:${rotations[i]*90}deg">${pipeGlyph(m)}</span>${i===0?'<small>IZVIR</small>':i===15?'<small>KRISTAL</small>':''}</button>`;
+   }).join('')}</div>
    <div class="actions"><button id="waterSubmit" class="btn" ${playerName!=='Domen'?'disabled':''}>SPUSTI VODO 💧</button></div>
-   <p class="tiny">${playerName==='Domen'?'Zavrti cevi po Maticovih namigih in nato spusti vodo.':'Povej Domnu, kako obrniti vsak kos. Domen bo spustil vodo, ko bo pripravljen.'}</p>
+   <p class="tiny">${playerName==='Domen'?'Pritisni cev, da jo zavrtiš. Ko misliš, da je pot povezana, spusti vodo.':'Usmerjaj Domna z namigi. On obrača cevi in sproži vodo.'}</p>
   </div>`;
-  area.querySelectorAll('[data-pipe]').forEach(btn=>btn.onclick=async()=>{
+  area.querySelectorAll('[data-tile]').forEach(btn=>btn.onclick=async()=>{
    if(playerName!=='Domen')return;
-   const idx=Number(btn.dataset.pipe),n=cloneState();
-   const path=Array.isArray(n.final.waterPath)&&n.final.waterPath.length===3?[...n.final.waterPath]:[0,0,0];
+   const idx=Number(btn.dataset.tile),n=cloneState();
+   const path=Array.isArray(n.final.waterPath)&&n.final.waterPath.length===16?[...n.final.waterPath]:rotations.slice();
    path[idx]=(path[idx]+1)%4;n.final.waterPath=path;
    try{await saveGameState(n,4);renderFinal();}catch(e){status('finalStatus','Napaka pri shranjevanju cevi: '+e.message);}
   });
   area.querySelector('#waterSubmit').onclick=async()=>{
    if(playerName!=='Domen')return;
-   const path=Array.isArray(sharedGameState.final.waterPath)?sharedGameState.final.waterPath:[0,0,0];
-   if(path.join(',')!=='0,1,2'){status('finalStatus','Voda se je ustavila pri napačno obrnjeni cevi. Domen, poskusi znova po Maticovih namigih.');speak('Voda se je ustavila. Poskusita znova.');return;}
+   const state=cloneState(),rots=Array.isArray(state.final.waterPath)&&state.final.waterPath.length===16?state.final.waterPath:rotations;
+   const open=baseTypes.map((m,i)=>rotateMask(m,rots[i]));
+   const connected=waterConnected(open);
+   if(!connected){status('finalStatus','Voda se je ustavila: vsaj dve sosednji cevi nista povezani. Popravita pot in poskusita znova.');speak('Voda se je ustavila. Preverita povezave med cevmi.');return;}
    await updateFinal('water');
   };
  }else if(!f.earth){
-  area.innerHTML=`<div class="final-task"><h3>2. Zemljin kristal · Prebudita tri rastline</h3><p>Matic: preberi namig. Domen: razporedi tri simbole na prava mesta.</p><p><b>Maticov namig:</b> Drevo je na sredini. Cvet je levo od drevesa. List je desno od drevesa.</p><div class="final-options" id="plantChoices">${['🌸','🌳','🍃'].map((x,i)=>`<button data-p="${i}">${x}</button>`).join('')}</div><div class="final-options"><button id="plantSubmit" class="btn">PREBUDI RASTLINE</button></div></div>`;
-  const order=[];area.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{order.push(Number(b.dataset.p));b.classList.add('selected');});
-  area.querySelector('#plantSubmit').onclick=async()=>{if(playerName!=='Domen'){status('finalStatus','Domen razporeja simbole.');return;}if(order.slice(-3).join(',')!=='0,1,2'){status('finalStatus','Rastline še niso v pravem vrstnem redu.');return;}await updateFinal('earth');};
+  const correct=['🍃','🌸','🪨','🍄','🌲'];
+  const order=Array.isArray(f.plantMap)&&f.plantMap.length===5?f.plantMap:['🍄','🪨','🌲','🍃','🌸'];
+  area.innerHTML=`<div class="final-task earth-task">
+   <h3>2. Zemljin kristal · Prebudita pet znamenj</h3>
+   <p><b>Matic:</b> razberi namige. <b>Domen:</b> razporedi vseh pet simbolov.</p>
+   ${playerName==='Matic'?`<div class="water-hint"><b>Maticovi namigi</b><ol>
+    <li>List je nekje pred cvetom.</li>
+    <li>Cvet stoji neposredno pred kamnom.</li>
+    <li>Goba je za kamnom, vendar pred drevesom.</li>
+    <li>Drevo je za vsemi drugimi znamenji.</li>
+    <li>List ni na prvem mestu.</li>
+   </ol><p>Namigi se med seboj dopolnjujejo. Iz njih izpelji celoten vrstni red.</p></div>`:'<p class="tiny">Matic ima logične namige. Poslušaj ga in sestavi zaporedje petih znamenj.</p>'}
+   <div class="earth-order">${order.map((sym,i)=>`<div class="earth-slot"><span class="earth-position">${i+1}</span><span class="earth-symbol">${sym}</span><div class="earth-move"><button data-earth-up="${i}" ${playerName!=='Domen'||i===0?'disabled':''}>▲</button><button data-earth-down="${i}" ${playerName!=='Domen'||i===4?'disabled':''}>▼</button></div></div>`).join('')}</div>
+   <div class="actions"><button id="earthSubmit" class="btn" ${playerName!=='Domen'?'disabled':''}>PREVERI ZNAMENJA 🌱</button></div>
+   <p class="tiny">${playerName==='Domen'?'Uporabi puščici za premikanje simbolov gor in dol.':'Povej Domnu, kako naj premakne simbole. Ti preveriš namige, on sestavi vrstni red.'}</p>
+  </div>`;
+  area.querySelectorAll('[data-earth-up]').forEach(btn=>btn.onclick=()=>earthMove(Number(btn.dataset.earthUp),-1));
+  area.querySelectorAll('[data-earth-down]').forEach(btn=>btn.onclick=()=>earthMove(Number(btn.dataset.earthDown),1));
+  area.querySelector('#earthSubmit').onclick=async()=>{
+   if(playerName!=='Domen')return;
+   const current=cloneState().final.plantMap||order;
+   if(current.join('')!==correct.join('')){status('finalStatus','Nekatera znamenja še niso na pravem mestu. Poslušaj Maticove namige in poskusi znova.');return;}
+   await updateFinal('earth');
+  };
  }else if(!f.fireUnlocked){
   area.innerHTML=`<div class="final-task"><h3>3. Ognjeni kristal · Ujemita svetlobne žarke</h3><p>Domen: zavrti tri ogledala. Matic: vodi ga z namigi.</p><p><b>Maticov namig:</b> Prvo ogledalo odbije žarek navzgor, drugo v desno, tretje navzdol.</p><div class="final-options" id="mirrorChoices">${['↗️','↘️','↙️','↖️'].map((x,i)=>`<button data-m="${i}">${x}</button>`).join('')}</div><div class="final-options"><button id="mirrorSubmit" class="btn">USMERI SVETLOBO</button></div></div>`;
   let angle=0;area.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{angle=Number(b.dataset.m);area.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');});
