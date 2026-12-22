@@ -19,6 +19,36 @@
 @media(max-width:560px){.player-grid{gap:10px}.player{min-height:155px;padding:14px 8px}.panel{border-radius:22px}.scene{padding:18px}.btn{width:100%}.actions{width:100%}.players{gap:8px}}
 @media(orientation:landscape) and (min-width:700px){.scene{padding:22px}.panel{max-width:900px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.maze-board{display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:4px;max-width:420px;margin:18px auto;padding:8px;background:#dcebf0;border-radius:16px;touch-action:manipulation}
+.maze-cell{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-size:clamp(1rem,4vw,1.5rem);user-select:none}
+.maze-cell.wall{background:linear-gradient(145deg,#8ab0c1,#527b91);box-shadow:inset 0 2px 3px #ffffff80}
+.maze-cell.path{background:#edf7f8;color:#24485b}
+.maze-cell.player{background:#f3d48b;color:#172d3a;box-shadow:0 2px 5px #0005}
+.maze-cell.goal{background:#b4e1c2}
+.memory-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px auto;max-width:560px}
+.memory-card{aspect-ratio:1;border:1px solid #6c8b9b;border-radius:12px;background:linear-gradient(145deg,#28546b,#122b40);color:#f6d58a;font-size:clamp(1.2rem,5vw,2rem);box-shadow:0 4px 9px #0003}
+.memory-card.open,.memory-card.matched{background:linear-gradient(145deg,#e9f4f4,#b9d5dc);color:#183348}
+.memory-card.matched{border:2px solid #e8c879}
+.door-scene{max-width:560px;margin:18px auto;padding:12px;background:radial-gradient(circle,#4b7180,#122d42 70%);border-radius:20px}
+.door{min-height:180px;border:5px solid #c5a45f;border-radius:18px;background:linear-gradient(90deg,#28495a 0 49%,#102b3c 50% 51%,#28495a 52%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:inset 0 0 30px #0008}
+.door-title{font:700 .85rem Georgia,serif;letter-spacing:.15em;color:#f6d58a}
+.sockets{display:flex;gap:16px}.sockets span{display:grid;place-items:center;width:52px;height:52px;border:2px solid #b89a5c;border-radius:50%;background:#0b1c2b;font-size:1.5rem;opacity:.35}
+.sockets span.active{opacity:1;box-shadow:0 0 22px #f6d58a}
+.door-star{font-size:2.6rem;color:#f6d58a;text-shadow:0 0 16px #f6d58a}
+.crystal-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.crystal-row span{padding:7px 10px;border:1px solid #587b8c;border-radius:999px;color:#a9c1cb;font-size:.8rem}
+.crystal-row span.active{color:#f6d58a;border-color:#f6d58a;background:#f6d58a18}
+.final-task{margin:18px auto;padding:16px;border:1px solid #658393;border-radius:16px;background:#ffffff0a;text-align:left;max-width:620px}
+.final-task h3{color:#f6d58a;margin:0 0 8px}
+.final-options{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.final-options button{min-width:54px;padding:12px;border:1px solid #7594a2;border-radius:12px;background:#1a4054;color:white;font-size:1.2rem}
+.final-options button.selected{border:2px solid #f6d58a;background:#6c5932}
+.final-options button:disabled,.memory-card:disabled{opacity:.7}
+.ending-star{font-size:5rem;filter:drop-shadow(0 0 18px #f6d58a);animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{from{transform:scale(.94);filter:drop-shadow(0 0 8px #f6d58a)}to{transform:scale(1.08);filter:drop-shadow(0 0 28px #f6d58a)}}
+@media(max-width:480px){.memory-grid{gap:5px}.memory-card{border-radius:8px}.sockets{gap:8px}.sockets span{width:44px;height:44px}}
+
 </style>
 </head>
 <body>
@@ -27,7 +57,7 @@
 <section class="wrap" id="welcome">
   <div class="star" aria-hidden="true"><i class="orbit"></i><i class="orbit two"></i></div>
   <div class="eyebrow">Božična skrivna misija</div><h1 class="title">Projekt<br>Zadnja zvezda</h1>
-  <p class="subtitle">Severni tečaj potrebuje pomoč. Šest čarobnih kristalov je izginilo in samo dva pogumna raziskovalca lahko rešita božič.</p>
+  <p class="subtitle">Severni tečaj potrebuje pomoč. Trije čarobni kristali so izgubljeni. Samo dva pogumna raziskovalca lahko rešita božič.</p>
   <div class="actions"><button class="btn" id="startBtn">ZAČNI MISIJO ✨</button></div>
   <div class="footer">POSEBNA MISIJA · SAMO ZA DVA RAZISKOVALCA</div>
 </section>
@@ -35,8 +65,8 @@
   <div class="eyebrow">Identifikacija raziskovalca</div><h2 class="title" style="font-size:clamp(2.2rem,6vw,4rem)">Kdo si?</h2>
   <p class="subtitle">Vsak raziskovalec naj izbere svojo oznako.</p>
   <div class="player-grid">
-    <button class="player" data-player="Matic"><span class="avatar">🧭</span><strong>MATIC</strong><small>Varuh skrivnega vrstnega reda</small></button>
-    <button class="player" data-player="Domen"><span class="avatar">🦌</span><strong>DOMEN</strong><small>Mojster razvrščanja jelenov</small></button>
+    <button class="player" data-player="Matic"><span class="avatar">🧭</span><strong>MATIC</strong><small>Varuh skrivnih namigov</small></button>
+    <button class="player" data-player="Domen"><span class="avatar">🦌</span><strong>DOMEN</strong><small>Raziskovalec čarobnih znamenj</small></button>
   </div>
   <div class="hint">Na vsakem iPadu izberita svoje ime.</div>
 </section>
@@ -68,7 +98,7 @@
   </div>
 </section>
 <section class="wrap hidden" id="matic">
-  <div class="panel"><div class="eyebrow">Raziskovalec 01 · Matic</div><div class="mission-icon">🗝️</div><h2 class="mission-title">Varuh skrivnega vrstnega reda</h2>
+  <div class="panel"><div class="eyebrow">Raziskovalec 01 · Matic</div><div class="mission-icon">🗝️</div><h2 class="mission-title">Varuh skrivnih namigov</h2>
     <p class="mission-copy">Tvoja naloga bo razvozlati skrivnosti Severnega tečaja. Pozorno beri namige, poveži informacije in sodeluj z Domnom. Sam ne moreš rešiti misije.</p>
     <div class="crystals"><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span></div>
     <div class="snowline"></div><p class="mission-copy">Božiček te pričakuje. Ko bosta oba pripravljena, se bo odprla prva preizkušnja.</p>
@@ -93,8 +123,7 @@
       <ol style="line-height:1.9;color:#e4edf0">
         <li>Rdeči jelen je pred modrim.</li>
         <li>Modri jelen stoji takoj pred rumenim.</li>
-        <li>Zeleni jelen je na četrtem mestu.</li>
-        <li>Rumeni jelen ni na prvem mestu.</li>
+        <li>Zeleni jelen ni prvi.</li>
       </ol>
       <p class="tiny">Ti razvozlaš vrstni red. Domen naj jelene razporedi na svojem zaslonu.</p>
     </div>
@@ -121,11 +150,61 @@
 </section>
 <section class="wrap hidden" id="crystalWon">
   <div class="panel">
-    <div class="eyebrow">Kristal obnovljen</div><div class="star" aria-hidden="true"><i class="orbit"></i><i class="orbit two"></i></div>
-    <h2 class="mission-title">Prvi kristal je vajin!</h2>
-    <p class="mission-copy">Odlično sodelovanje. Prvi del božične čarovnije se je vrnil na Severni tečaj.</p>
-    <div class="crystals"><span class="crystal" style="color:var(--gold)">✦</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span><span class="crystal">✧</span></div>
-    <p class="status" id="wonStatus">Čakata vaju še naslednje preizkušnje.</p>
+    <div class="eyebrow">Prva preizkušnja uspešno opravljena</div>
+    <div class="star" aria-hidden="true"><i class="orbit"></i><i class="orbit two"></i></div>
+    <h2 class="mission-title">Skrivnost jelenov je rešena!</h2>
+    <p class="mission-copy">Odlično sodelovanje. Pot do Severnega tečaja je odprta. Zdaj čakata naslednja preizkušnja.</p>
+    <div class="actions"><button class="btn" id="continueBtn">NADALJUJ MISIJO ✨</button></div>
+  </div>
+</section>
+
+<section class="wrap hidden" id="mazeStage">
+  <div class="panel">
+    <div class="eyebrow">Preizkušnja 02 · Pot skozi začarani gozd</div>
+    <h2 class="mission-title">Rešita zasneženi labirint</h2>
+    <p class="mission-copy" id="mazeIntro">Sani morajo varno do izhoda. Vsak ima svoj labirint.</p>
+    <div class="notice" id="mazeRole"></div>
+    <div class="maze-board" id="mazeBoard" aria-label="Labirint"></div>
+    <p class="status" id="mazeStatus" role="status"></p>
+    <div class="actions"><button class="btn secondary" id="mazeResetBtn">PONOVI POT</button><button class="btn" id="mazeFinishBtn">PRIŠEL SEM DO IZHODA</button></div>
+    <div class="players" id="mazePlayers"></div>
+  </div>
+</section>
+
+<section class="wrap hidden" id="memoryStage">
+  <div class="panel">
+    <div class="eyebrow">Preizkušnja 03 · Skupni božični spomin</div>
+    <h2 class="mission-title">Poiščita vseh 10 parov</h2>
+    <p class="mission-copy">Domen odpre prvo karto, Matic pa drugo. Če se ujemata, ostaneta odprti.</p>
+    <div class="notice" id="memoryTurn">Čakava na začetek ...</div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <p class="status" id="memoryStatus" role="status"></p>
+    <div class="players" id="memoryPlayers"></div>
+  </div>
+</section>
+
+<section class="wrap hidden" id="finalStage">
+  <div class="panel">
+    <div class="eyebrow">Preizkušnja 04 · Čarobna vrata Severnega tečaja</div>
+    <h2 class="mission-title">Prebudita zadnjo zvezdo</h2>
+    <p class="mission-copy">Tri uganke, trije kristali in ena skupna naloga. Vsak od vaju ima pomembno vlogo.</p>
+    <div class="door-scene">
+      <div class="door" id="doorVisual"><div class="door-title">VRATA SEVERNEGA TEČAJA</div><div class="sockets"><span id="socketWater">💧</span><span id="socketEarth">🌱</span><span id="socketFire">🔥</span></div><div class="door-star" id="doorStar">✧</div></div>
+    </div>
+    <div class="crystal-row" id="finalCrystals"><span>💧 Vodni</span><span>🌱 Zemljin</span><span>🔥 Ognjeni</span></div>
+    <div id="finalPuzzleArea"></div>
+    <p class="status" id="finalStatus" role="status"></p>
+  </div>
+</section>
+
+<section class="wrap hidden" id="endingStage">
+  <div class="panel ending-panel">
+    <div class="eyebrow">Misija uspešno zaključena</div>
+    <div class="ending-star">🌟</div>
+    <h2 class="mission-title">Božič je rešen!</h2>
+    <p class="mission-copy">Čarobna vrata so se odprla. Severni tečaj je znova zasijal v vsej svoji lepoti.</p>
+    <div class="notice">🎅 »Matic in Domen, uspelo vama je! Vsak od vaju je prispeval nekaj posebnega. Dokazala sta, da lahko z bistrimi glavami, pogumom in sodelovanjem rešita tudi najtežjo skrivnost. Hvala, moja junaka!«</div>
+    <div class="actions"><button class="btn" id="endingSantaBtn">🎅 POSLUŠAJ BOŽIČKA</button></div>
   </div>
 </section>
 
@@ -137,9 +216,9 @@
 const SUPABASE_URL = 'https://vjmqvxazhgwkktdddimu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_KOm5kDVqP3dr1rTFAEdxsw_zPrw41zo';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const screens=['welcome','choose','roomChoice','joinRoom','lobby','matic','domen','puzzle','crystalWon'];
+const screens=['welcome','choose','roomChoice','joinRoom','lobby','matic','domen','puzzle','crystalWon','mazeStage','memoryStage','finalStage','endingStage'];
 let playerName=null, roomId=null, roomCode=null, channel=null, progressChannel=null, isReady=false, soundOn=true, puzzleState=null;
-let deerOrder=['R','B','Y','G'], activeDrag=null;
+let deerOrder=['R','B','Y','G'], activeDrag=null, sharedGameState={}, mazePos=8, mazeDone=false, mazeInitialized=false, memoryBusy=false;
 function show(id){screens.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
 function speak(text){if(!soundOn||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='sl-SI';u.rate=.88;u.pitch=1.02;window.speechSynthesis.speak(u);}
 function status(id,msg){document.getElementById(id).textContent=msg||'';}
@@ -155,7 +234,7 @@ async function startPuzzleIfReady(){
   if(!roomId || document.getElementById('puzzle').classList.contains('hidden')===false || document.getElementById('crystalWon').classList.contains('hidden')===false)return;
   const {data,error}=await sb.rpc('start_first_puzzle',{p_room_id:roomId});
   if(error){status('lobbyStatus','Napaka pri začetku uganke: '+error.message);return;}
-  await loadPuzzle();
+  await refreshStage();
 }
 function deerSvg(color){
   const hats={R:'#d94b4b',B:'#438bd5',Y:'#f0c64c',G:'#4baf70'};
@@ -230,13 +309,167 @@ async function submitAnswer(){
   if(answer.length!==4||words.length!==4||words.some(w=>!map[w])){status('puzzleStatus','Vpiši štiri barve: rdeča, modra, rumena, zelena.');return;}
   const {data,error}=await sb.rpc('solve_first_puzzle',{p_room_id:roomId,p_answer:answer});
   if(error){status('puzzleStatus','Napaka: '+error.message);return;}
-  if(data && data.solved){show('crystalWon');speak('Ho, ho, ho! Prvi kristal je obnovljen. Odlično sodelovanje!');}
+  if(data && data.solved){show('crystalWon');speak('Skrivnost jelenov je rešena! Pot skozi gozd je odprta.');}
   else status('puzzleStatus','Ta vrstni red še ni pravilen. Poskusita znova.');
 }
 function subscribeProgress(){
   if(progressChannel)sb.removeChannel(progressChannel);
-  progressChannel=sb.channel('progress-'+roomId).on('postgres_changes',{event:'*',schema:'public',table:'game_progress',filter:'room_id=eq.'+roomId},()=>loadPuzzle()).subscribe();
+  progressChannel=sb.channel('progress-'+roomId).on('postgres_changes',{event:'*',schema:'public',table:'game_progress',filter:'room_id=eq.'+roomId},()=>handleStageRealtime()).subscribe();
 }
+
+
+const GAME_DEFAULT={maze:{Matic:false,Domen:false},memory:{opened:[],matched:[],turn:'Domen',first:null,second:null},final:{water:false,earth:false,fire:false,fireUnlocked:false,waterPath:[],plantMap:[],mirror:0},done:false};
+const MAZE_M=[
+'#######',
+'#S....#',
+'###.#.#',
+'#...#.#',
+'#.###.#',
+'#.....E',
+'#######'
+];
+const MAZE_D=[
+'#######',
+'#S....#',
+'#.###.#',
+'#...#.#',
+'###.#.#',
+'#....E#',
+'#######'
+];
+function cloneState(){return JSON.parse(JSON.stringify(sharedGameState||GAME_DEFAULT));}
+async function readGameState(){
+ const {data,error}=await sb.from('game_progress').select('stage,game_state').eq('room_id',roomId).maybeSingle();
+ if(error)throw error;
+ sharedGameState={...GAME_DEFAULT,...(data?.game_state||{})};
+ if(!sharedGameState.maze)sharedGameState.maze={Matic:false,Domen:false};
+ if(!sharedGameState.memory)sharedGameState.memory=JSON.parse(JSON.stringify(GAME_DEFAULT.memory));
+ if(!sharedGameState.final)sharedGameState.final=JSON.parse(JSON.stringify(GAME_DEFAULT.final));
+ return data?.stage||1;
+}
+async function saveGameState(next,stage){
+ const {error}=await sb.rpc('save_game_state',{p_room_id:roomId,p_state:next,p_stage:stage});
+ if(error)throw error;
+ sharedGameState=next;
+}
+async function refreshStage(){
+ if(!roomId)return;
+ try{
+  const stage=await readGameState();
+  if(stage===1){await loadPuzzle();return;}
+  if(stage===2){show('mazeStage');if(!mazeDone)startMaze();else renderMaze();return;}
+  if(stage===3){show('memoryStage');renderMemory();return;}
+  if(stage===4){show('finalStage');renderFinal();return;}
+  if(stage>=5 || sharedGameState.done){show('endingStage');return;}
+ }catch(e){status('lobbyStatus','Napaka pri sinhronizaciji: '+e.message);}
+}
+function startMaze(){
+ if(!mazeInitialized){const g=playerName==='Matic'?MAZE_M:MAZE_D;mazePos=g.join('').indexOf('S');mazeDone=false;mazeInitialized=true;}
+ document.getElementById('mazeIntro').textContent=playerName==='Matic'?'Matic, tvoj labirint ima več slepih poti. Pelji sani do izhoda.':'Domen, tvoj labirint je krajši. Pelji sani do izhoda.';
+ document.getElementById('mazeRole').textContent=playerName==='Matic'?'🧭 Tvoja pot je zahtevnejša. Vsak korak šteje.':'🦌 Tvoja pot je krajša. Poišči pot do izhoda!';
+ renderMaze();
+}
+function renderMaze(){
+ const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ const board=document.getElementById('mazeBoard');board.innerHTML='';
+ const cells=grid.join('').split('');
+ cells.forEach((v,i)=>{
+  const el=document.createElement('button');el.type='button';el.className='maze-cell '+(v==='#'?'wall':'path');
+  if(v==='E')el.classList.add('goal');
+  if(i===mazePos){el.classList.add('player');el.textContent='🛷';}
+  else if(v==='S')el.textContent='🏁';else if(v==='E')el.textContent='⭐';else el.textContent='';
+  el.disabled=mazeDone||v==='#';
+  el.addEventListener('click',()=>moveMaze(i));
+  board.appendChild(el);
+ });
+ const done=sharedGameState.maze||{};
+ document.getElementById('mazePlayers').innerHTML=['Matic','Domen'].map(n=>`<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${done[n]?'ready':'waiting'}">${done[n]?'✓ PRISPela SANI':'Na poti ...'}</span></div>`).join('');
+}
+function moveMaze(i){
+ if(mazeDone)return;
+ const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ const r=Math.floor(i/7),c=i%7,pr=Math.floor(mazePos/7),pc=mazePos%7;
+ if(Math.abs(r-pr)+Math.abs(c-pc)!==1 || grid[r][c]==='#')return;
+ mazePos=i;renderMaze();
+ if(grid[r][c]==='E'){status('mazeStatus','Našel si izhod! Pritisni gumb za potrditev.');}
+}
+async function finishMaze(){
+ const grid=playerName==='Matic'?MAZE_M:MAZE_D;
+ if(grid[Math.floor(mazePos/7)][mazePos%7]!=='E'){status('mazeStatus','Sani morajo najprej priti do zvezde na izhodu.');return;}
+ try{
+  const next=cloneState();next.maze[playerName]=true;
+  const both=next.maze.Matic&&next.maze.Domen;
+  await saveGameState(next,both?3:2);
+  if(both){speak('Oba sta našla pot skozi začarani gozd. Vodni kristal je vajin!');await refreshStage();}
+  else{mazeDone=true;status('mazeStatus','Odlično! Počakaj, da tudi drugi raziskovalec najde izhod.');renderMaze();}
+ }catch(e){status('mazeStatus','Napaka pri shranjevanju: '+e.message);}
+}
+const MEMORY_PAIRS=['🦌','⛄','🎁','🔔','🎄','⭐','❄️','🍬','🍪','🧤'];
+function shuffledDeck(){const order=[0,10,1,11,2,12,3,13,4,14,5,15,6,16,7,17,8,18,9,19];return order.map(id=>({id,v:MEMORY_PAIRS[Math.floor(id/2)]}));}
+let memoryDeck=shuffledDeck();
+function renderMemory(){
+ const m=sharedGameState.memory||GAME_DEFAULT.memory;
+ const grid=document.getElementById('memoryGrid');grid.innerHTML='';
+ memoryDeck.forEach((card,i)=>{
+  const b=document.createElement('button');b.className='memory-card';
+  const open=(m.opened||[]).includes(i),matched=(m.matched||[]).includes(i);
+  b.textContent=(open||matched)?card.v:'🎄';if(open)b.classList.add('open');if(matched)b.classList.add('matched');
+  b.disabled=matched||open||memoryBusy||m.turn!==playerName||((m.opened||[]).length>=2);
+  b.addEventListener('click',()=>flipMemory(i));grid.appendChild(b);
+ });
+ document.getElementById('memoryTurn').textContent=m.matched?.length===20?'Vsi pari so najdeni!':`Na vrsti je ${m.turn==='Domen'?'Domen 🦌':'Matic 🧭'}.`;
+ document.getElementById('memoryPlayers').innerHTML=['Domen','Matic'].map(n=>`<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${m.turn===n?'ready':'waiting'}">${m.turn===n?'Tvoja poteza':'Počakaj ...'}</span></div>`).join('');
+}
+async function flipMemory(i){
+ if(memoryBusy)return;
+ const m=JSON.parse(JSON.stringify(sharedGameState.memory||GAME_DEFAULT.memory));
+ if(m.turn!==playerName || (m.opened||[]).includes(i)||(m.matched||[]).includes(i))return;
+ if(m.first===null || m.first===undefined){m.first=i;m.opened=[i];m.turn='Matic';}
+ else if(m.first!==i){m.second=i;m.opened=[m.first,i];}
+ else return;
+ memoryBusy=true;
+ try{const n=cloneState();n.memory=m;await saveGameState(n,3);memoryBusy=false;renderMemory();
+  if(m.second!==undefined){
+   memoryBusy=true;setTimeout(async()=>{
+    try{
+     const fresh=cloneState(),mm=fresh.memory;
+     if(memoryDeck[mm.first].v===memoryDeck[mm.second].v){mm.matched=[...mm.matched,mm.first,mm.second];}
+     mm.opened=[];mm.first=null;mm.second=null;mm.turn='Domen';
+     const complete=mm.matched.length===20;
+     await saveGameState(fresh,complete?4:3);memoryBusy=false;
+     if(complete){speak('Našli sta vse pare! Zemljin kristal je obnovljen.');await refreshStage();}else renderMemory();
+    }catch(e){memoryBusy=false;status('memoryStatus','Napaka: '+e.message);}
+   },900);
+  }
+ }catch(e){memoryBusy=false;status('memoryStatus','Napaka: '+e.message);}
+}
+function renderFinal(){
+ const f=sharedGameState.final||GAME_DEFAULT.final;
+ ['water','earth','fire'].forEach(k=>document.getElementById('socket'+k[0].toUpperCase()+k.slice(1)).classList.toggle('active',!!f[k]));
+ document.getElementById('finalCrystals').innerHTML=[['water','💧 Vodni'],['earth','🌱 Zemljin'],['fire','🔥 Ognjeni']].map(([k,t])=>`<span class="${f[k]?'active':''}">${t}</span>`).join('');
+ const area=document.getElementById('finalPuzzleArea');
+ if(!f.water){
+  area.innerHTML=`<div class="final-task"><h3>1. Vodni kristal · Prebudita vodni tok</h3><p>Matic: izberi pravilno zaporedje cevi po namigih. Domen: sestavi pot s tremi vrtljivimi deli.</p><p><b>Maticov namig:</b> Voda gre najprej naravnost, nato zavije desno in na koncu navzdol.</p><div class="final-options" id="waterChoices">${[0,1,2].map((x)=>`<button data-w="${x}">${['⬆️','➡️','⬇️'][x]}</button>`).join('')}</div><p class="tiny">Domen: izberi tri smeri po vrsti, nato potrdi.</p><div class="final-options"><button id="waterSubmit" class="btn">SPUSTI VODO</button></div></div>`;
+  const vals=[];area.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{vals.push(Number(b.dataset.w));b.classList.add('selected');});
+  area.querySelector('#waterSubmit').onclick=async()=>{if(playerName!=='Domen'){status('finalStatus','Domen sestavlja vodno pot.');return;}if(vals.join(',')!=='0,1,2'){status('finalStatus','Voda še ne teče pravilno. Poskusita drugo zaporedje.');return;}await updateFinal('water');};
+ }else if(!f.earth){
+  area.innerHTML=`<div class="final-task"><h3>2. Zemljin kristal · Prebudita tri rastline</h3><p>Matic: preberi namig. Domen: razporedi tri simbole na prava mesta.</p><p><b>Maticov namig:</b> Drevo je na sredini. Cvet je levo od drevesa. List je desno od drevesa.</p><div class="final-options" id="plantChoices">${['🌸','🌳','🍃'].map((x,i)=>`<button data-p="${i}">${x}</button>`).join('')}</div><div class="final-options"><button id="plantSubmit" class="btn">PREBUDI RASTLINE</button></div></div>`;
+  const order=[];area.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{order.push(Number(b.dataset.p));b.classList.add('selected');});
+  area.querySelector('#plantSubmit').onclick=async()=>{if(playerName!=='Domen'){status('finalStatus','Domen razporeja simbole.');return;}if(order.slice(-3).join(',')!=='0,1,2'){status('finalStatus','Rastline še niso v pravem vrstnem redu.');return;}await updateFinal('earth');};
+ }else if(!f.fireUnlocked){
+  area.innerHTML=`<div class="final-task"><h3>3. Ognjeni kristal · Ujemita svetlobne žarke</h3><p>Domen: zavrti tri ogledala. Matic: vodi ga z namigi.</p><p><b>Maticov namig:</b> Prvo ogledalo odbije žarek navzgor, drugo v desno, tretje navzdol.</p><div class="final-options" id="mirrorChoices">${['↗️','↘️','↙️','↖️'].map((x,i)=>`<button data-m="${i}">${x}</button>`).join('')}</div><div class="final-options"><button id="mirrorSubmit" class="btn">USMERI SVETLOBO</button></div></div>`;
+  let angle=0;area.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{angle=Number(b.dataset.m);area.querySelectorAll('[data-m]').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');});
+  area.querySelector('#mirrorSubmit').onclick=async()=>{if(playerName!=='Domen'){status('finalStatus','Domen nastavlja z ogledali.');return;}if(angle!==0){status('finalStatus','Žarek še ne zadene zvezde. Poskusi drugo usmeritev.');return;}await updateFinal('fire');};
+ }else{
+  area.innerHTML=`<div class="final-task"><h3>Vsi trije kristali so aktivirani!</h3><p>Skupaj položita roki na zadnjo zvezdo in odpri vrata.</p><div class="final-options"><button id="openDoors" class="btn">ODPRI ČAROBNA VRATA ✨</button></div></div>`;
+  area.querySelector('#openDoors').onclick=async()=>{try{const n=cloneState();n.done=true;await saveGameState(n,5);await refreshStage();speak('Matic in Domen, uspelo vama je! Božič je rešen!');}catch(e){status('finalStatus','Napaka: '+e.message);}};
+ }
+}
+async function updateFinal(which){
+ try{const n=cloneState();n.final[which]=true;if(which==='fire')n.final.fireUnlocked=true;await saveGameState(n,4);renderFinal();speak(which==='water'?'Vodni tok je stekel!':which==='earth'?'Rastline so oživele!':'Ognjeni kristal je obnovljen!');}
+ catch(e){status('finalStatus','Napaka pri shranjevanju: '+e.message);}
+}
+async function handleStageRealtime(){try{await refreshStage();}catch(e){console.error(e);}}
 
 async function leaveRoom(){if(channel){await sb.removeChannel(channel);channel=null;}if(progressChannel){await sb.removeChannel(progressChannel);progressChannel=null;}roomId=null;roomCode=null;isReady=false;show('roomChoice');status('connectionStatus','Sobo si zapustil.');}
 document.getElementById('startBtn').addEventListener('click',()=>{show('choose');speak('Pozdravljena, pogumna raziskovalca. Severni tečaj vaju potrebuje. Najprej izberita vsak svojo oznako.');});
@@ -246,6 +479,10 @@ document.getElementById('showJoinBtn').addEventListener('click',()=>{document.ge
 document.getElementById('joinBtn').addEventListener('click',joinRoom);
 document.getElementById('roomCodeInput').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom();});
 document.getElementById('readyBtn').addEventListener('click',toggleReady);
+document.getElementById('continueBtn').addEventListener('click',async()=>{try{await refreshStage();}catch(e){status('wonStatus',e.message);}});
+document.getElementById('mazeResetBtn').addEventListener('click',()=>{const g=playerName==='Matic'?MAZE_M:MAZE_D;mazePos=g.join('').indexOf('S');mazeDone=false;renderMaze();status('mazeStatus','');});
+document.getElementById('mazeFinishBtn').addEventListener('click',finishMaze);
+document.getElementById('endingSantaBtn').addEventListener('click',()=>speak('Matic in Domen, uspelo vama je! Vsak od vaju je prispeval nekaj posebnega. Dokazala sta, da lahko z bistrimi glavami, pogumom in sodelovanjem rešita tudi najtežjo skrivnost. Hvala, moja junaka!'));
 document.getElementById('contributeBtn').addEventListener('click',contributeClue);
 document.getElementById('submitAnswerBtn').addEventListener('click',submitAnswer);
 document.getElementById('submitDeerOrderBtn').addEventListener('click',submitDeerOrder);
