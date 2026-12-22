@@ -291,29 +291,27 @@ let santaAudioEnabled = true;
 function speak(text){
  if(!soundOn || !santaAudioEnabled) return;
  const t=String(text||'');
- let id=null;
- if(/Ho, ho, ho! Matic in Domen! Končno sta tukaj/i.test(t)) id='01';
- else if(/Vsak od vaju bo imel svojo posebno vlogo/i.test(t)) id='02';
- else if(/Pred vama je prva naloga/i.test(t)) id='03';
- else if(/jeleni so spet v pravem vrstnem redu|Prvi korak je za vama/i.test(t)) id='04';
- else if(/začaran snežni labirint/i.test(t)) id='05';
- else if(/v slepi ulici|Voda se je ustavila/i.test(t)) id='06';
- else if(/Našla sta vodni kristal|Vodni tok je stekel/i.test(t)) id='07';
- else if(/preizkus spomina/i.test(t)) id='08';
- else if(/nista enaka/i.test(t)) id='09';
- else if(/Našli sta vse pare|zemljin kristal je obnovljen|Rastline so oživele/i.test(t)) id='10';
- else if(/skrivnostno ognjeno sobo/i.test(t)) id='11';
- else if(/Svetlobni žarek ni našel|Žarek še ne zadene/i.test(t)) id='12';
- else if(/zadela naravnost v kristal|Ognjeni kristal je obnovljen/i.test(t)) id='13';
- else if(/Vsi trije kristali so spet oživeli|zadnja naloga/i.test(t)) id='14';
- else if(/Vrata se odpirajo|Rešila sta mojo božično delavnico/i.test(t)) id='15';
- else if(/Draga Matic in Domen|čudovit božič/i.test(t)) id='16';
- if(id && SANTA_AUDIO[id]){
-  santaAudio.pause(); santaAudio.currentTime=0; santaAudio.src=SANTA_AUDIO[id];
-  santaAudio.play().catch(()=>{});
- } else if('speechSynthesis' in window){
-  window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(t);u.lang='sl-SI';u.rate=.88;u.pitch=1.02;window.speechSynthesis.speak(u);
- }
+ let id='02';
+ if(/Ho, ho, ho! Matic in Domen! Končno sta tukaj|Pozdravljena, pogumna raziskovalca|Severni tečaj vaju potrebuje/i.test(t)) id='01';
+ else if(/posebno vlogo|šestmestno kodo|pridružil si se|izberita vsak svojo oznako|čarobna pustolovščina|pripravi se na skrivne namige|moč je v logiki|čarobna znamenja/i.test(t)) id='02';
+ else if(/prva naloga|severni jeleni|jeleni.*pomešali|vrstnem redu/i.test(t)) id='03';
+ else if(/jeleni so spet|Prvi korak je za vama|Pravilno! Odlično sodelovanje/i.test(t)) id='04';
+ else if(/začaran snežni labirint|labirint/i.test(t)) id='05';
+ else if(/slepi ulici|Ta vrstni red še ni pravilen|Voda se je ustavila/i.test(t)) id='06';
+ else if(/vodni kristal|Voda.*kristal|začarani gozd/i.test(t)) id='07';
+ else if(/preizkus spomina|božični predmeti|pari enakih/i.test(t)) id='08';
+ else if(/nista enaka|napačen par/i.test(t)) id='09';
+ else if(/vse pare|Zemljin kristal|zemeljski kristal/i.test(t)) id='10';
+ else if(/ognjeno sobo|ogledal|svetloba/i.test(t)) id='11';
+ else if(/žarek ni našel|napačna pot|poskusita znova/i.test(t)) id='12';
+ else if(/Ognjeni kristal|zadela naravnost|zadnji kristal/i.test(t)) id='13';
+ else if(/vsi trije kristali|zadnja naloga|čarobna vrata/i.test(t)) id='14';
+ else if(/vrata se odpirajo|Božič je rešen|Rešila sta mojo božično delavnico/i.test(t)) id='15';
+ else if(/Matic in Domen, uspelo vama je|Draga Matic in Domen|čudovit božič|Hvala, moja junaka/i.test(t)) id='16';
+ santaAudio.pause();
+ santaAudio.currentTime=0;
+ santaAudio.src=SANTA_AUDIO[id];
+ santaAudio.play().catch(err=>console.warn('Božičkov posnetek se ni predvajal:',err));
 }
 function status(id,msg){document.getElementById(id).textContent=msg||'';}
 async function ensureSession(){const {data:{session}}=await sb.auth.getSession();if(session)return;const {error}=await sb.auth.signInAnonymously();if(error)throw error;}
