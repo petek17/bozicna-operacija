@@ -109,7 +109,7 @@
 .mirror-tray{flex:1;min-width:130px;text-align:left;background:#ffffff0b;border:1px solid #ffffff22;border-radius:12px;padding:10px}
 .mirror-pieces{display:flex;gap:8px;margin-top:8px}
 .mirror-piece{width:66px;height:66px;flex:none}.mirror-piece .mirror-svg{width:86%;height:76%}.board-marker{width:88%;height:88%;display:grid;place-items:center;text-align:center;font-size:clamp(19px,4vw,30px);line-height:1.05}.board-marker small{display:block;font-size:8px;font-weight:900;color:#d9e8f4}.laser-marker{filter:drop-shadow(0 0 6px #ffb13b)}.crystal-marker{filter:drop-shadow(0 0 7px #ff6a2a);animation:crystalPulse 1.4s infinite alternate}
-.mirror-cell.ray-cell{box-shadow:inset 0 0 0 3px #ffcf57,0 0 13px #ff9f2d;background:linear-gradient(145deg,#5b4b2d,#263343)}.fire-ray-result{min-height:28px;margin-top:12px;font-weight:800}
+.mirror-cell.ray-cell{box-shadow:inset 0 0 0 3px #ffcf57,0 0 13px #ff9f2d;background:linear-gradient(145deg,#5b4b2d,#263343)}.fire-ray-result{min-height:28px;margin-top:12px;font-weight:800}.status-error,.fire-ray-result.error{color:#ff5148!important;text-shadow:0 0 10px #ff302844;font-weight:900}
 .beam-animation{font-size:clamp(22px,5vw,38px);letter-spacing:.08em;animation:beamGlow 1s linear infinite alternate}
 .success-beam{color:#ffd47a;text-shadow:0 0 16px #ff8d24}
 @keyframes beamGlow{from{filter:brightness(.7);opacity:.7}to{filter:brightness(1.7);opacity:1}}
@@ -301,7 +301,7 @@ function speak(text){
  santaAudio.src=SANTA_AUDIO[id];
  santaAudio.play().catch(err=>console.warn('Božičkov posnetek se ni predvajal:',err));
 }
-function status(id,msg){document.getElementById(id).textContent=msg||'';}
+function status(id,msg){const el=document.getElementById(id);if(!el)return;el.textContent=msg||'';const bad=/napaka|zgrešil|zgrešila|narobe|poskusita ponovno|ni pravilno|ni mogoče/i.test(msg||'');el.classList.toggle('status-error',bad);el.setAttribute('aria-live','polite');}
 async function ensureSession(){const {data:{session}}=await sb.auth.getSession();if(session)return;const {error}=await sb.auth.signInAnonymously();if(error)throw error;}
 function enterLobby(){document.getElementById('roomCodeDisplay').textContent=roomCode;show('lobby');subscribeRoom();subscribeProgress();refreshLobby();}
 async function refreshLobby(){if(!roomId)return;const {data,error}=await sb.from('game_players').select('player_name,is_ready').eq('room_id',roomId);if(error){status('lobbyStatus','Napaka pri osveževanju sobe: '+error.message);return;}const byName=Object.fromEntries((data||[]).map(x=>[x.player_name,x]));document.getElementById('playerStatuses').innerHTML=['Matic','Domen'].map(n=>{const p=byName[n];return `<div class="player-status"><div class="face">${n==='Matic'?'🧭':'🦌'}</div><strong>${n.toUpperCase()}</strong><span class="${p?(p.is_ready?'ready':'waiting'):'waiting'}">${p?(p.is_ready?'✓ PRIPRAVLJEN':'Povezan · še ni pripravljen'):'Čaka ...'}</span></div>`;}).join('');const both=!!byName.Matic&&!!byName.Domen;const bothReady=both&&byName.Matic.is_ready&&byName.Domen.is_ready;document.getElementById('readyBtn').disabled=!both;document.getElementById('readyBtn').textContent=isReady?'PREKLIČI PRIPRAVLJENOST':'SEM PRIPRAVLJEN';status('lobbyStatus',bothReady?'Oba sta pripravljena! Prva preizkušnja se odpira ...':both?'Oba igralca sta povezana. Označita pripravljenost.':'Čakamo še drugega raziskovalca ...');document.getElementById('lobbyMessage').textContent=bothReady?'Božiček vaju pričakuje. Prva preizkušnja se odpira!':both?'Odlično! Zdaj naj oba pritisneta gumb za pripravljenost.':'Povej kodo drugemu raziskovalcu in počakaj, da se pridruži.'; if(bothReady){await startPuzzleIfReady();}}
@@ -701,15 +701,23 @@ function renderFinal(){const statusLine=document.getElementById('finalStatus');i
   const showRay=(trace)=>{
    board.querySelectorAll('.ray-cell').forEach(x=>x.classList.remove('ray-cell'));
    board.querySelector('.ray-overlay')?.remove();
-   trace.cells.forEach(([r,c])=>board.querySelector(`[data-cell="${r},${c}"]`)?.classList.add('ray-cell'));
-   const pts=trace.cells.map(([r,c])=>{const cell=board.querySelector(`[data-cell="${r},${c}"]`);return `${cell.offsetLeft+cell.offsetWidth/2},${cell.offsetTop+cell.offsetHeight/2}`;}).join(' ');
-   const last=trace.cells[trace.cells.length-1];
-   const lastCell=last?board.querySelector(`[data-cell="${last[0]},${last[1]}"]`):null;
-   const lx=lastCell?lastCell.offsetLeft+lastCell.offsetWidth/2:0;
-   const ly=lastCell?lastCell.offsetTop+lastCell.offsetHeight/2:0;
-   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('class','ray-overlay');svg.setAttribute('viewBox',`0 0 ${board.clientWidth} ${board.clientHeight}`);svg.setAttribute('preserveAspectRatio','none');
-   svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:8;pointer-events:none;overflow:visible';
-   svg.innerHTML=`<defs><filter id="rayGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><polyline points="${pts}" fill="none" stroke="#ff3028" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".48" filter="url(#rayGlow)"/><polyline points="${pts}" fill="none" stroke="#ff3028" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${pts}" fill="none" stroke="#fff4df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${!trace.hit&&last?`<circle cx="${lx}" cy="${ly}" r="12" fill="#6c1010" stroke="#ff5b50" stroke-width="3"/><path d="M${lx-5} ${ly-5}L${lx+5} ${ly+5}M${lx+5} ${ly-5}L${lx-5} ${ly+5}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`:''}`;
+   const br=board.getBoundingClientRect();
+   const pts=trace.cells.map(([r,c])=>{
+    const cell=board.querySelector(`[data-cell="${r},${c}"]`);
+    if(!cell)return null;
+    const cr=cell.getBoundingClientRect();
+    cell.classList.add('ray-cell');
+    return [cr.left-br.left+cr.width/2,cr.top-br.top+cr.height/2];
+   }).filter(Boolean);
+   if(!pts.length)return;
+   const points=pts.map(([x,y])=>`${x},${y}`).join(' ');
+   const [lx,ly]=pts[pts.length-1];
+   const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+   svg.setAttribute('class','ray-overlay');
+   svg.setAttribute('viewBox',`0 0 ${br.width} ${br.height}`);
+   svg.setAttribute('preserveAspectRatio','none');
+   svg.style.cssText='position:absolute;inset:0;width:100%;height:100%;z-index:20;pointer-events:none;overflow:visible';
+   svg.innerHTML=`<defs><filter id="rayGlow"><feGaussianBlur stdDeviation="3.5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><polyline points="${points}" fill="none" stroke="#ff2118" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".55" filter="url(#rayGlow)"/><polyline points="${points}" fill="none" stroke="#ff3028" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="${points}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>${!trace.hit?`<circle cx="${lx}" cy="${ly}" r="13" fill="#8b1111" stroke="#ff5148" stroke-width="3"/><path d="M${lx-5} ${ly-5}L${lx+5} ${ly+5}M${lx+5} ${ly-5}L${lx-5} ${ly+5}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>`:''}`;
    board.appendChild(svg);
   };
   paint();
@@ -768,10 +776,10 @@ function renderFinal(){const statusLine=document.getElementById('finalStatus');i
    const state=cloneState(),m=state.final.mirrors||defaults;
    const placed=['Matic','Domen'].every(owner=>(m[owner]||[]).every(x=>x.r>=0&&x.c>=0));
    const result=area.querySelector('#fireRayResult');
-   if(!placed){result.textContent='Najprej oba postavita vsako svoje ogledalo na mrežo.';return;}
+   if(!placed){result.classList.add('error');result.textContent='Najprej oba postavita vsako svoje ogledalo na mrežo.';return;}
    const trace=traceRay(m);showRay(trace);
    result.textContent=trace.hit?'Žarek je našel kristal!':'Žarek je zavil narobe. '+(trace.reason||'Premaknita ogledala in poskusita ponovno.');
-   if(!trace.hit){result.textContent+=' Premaknita ogledala in poskusita ponovno.';return;}
+   if(!trace.hit){result.classList.add('error');result.textContent+=' Premaknita ogledala in poskusita ponovno.';return;}result.classList.remove('error');
    result.innerHTML='<div class="beam-animation success-beam">✨ ŽAREK JE ZADEl KRISTAL! 🔥</div><div class="success-overlay fire-success">🔥 OGNJENI KRISTAL SIJE! ✨</div>';
    await new Promise(r=>setTimeout(r,1800));await updateFinal('fire');
   };
